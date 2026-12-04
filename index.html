@@ -1,0 +1,3078 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090d" />
+  <title>FSL Cinema · by Fran SaLou — v1.5.0</title>
+  <style>
+    /* =======================================================================
+       1. DESIGN TOKENS — DARK CINEMA & LIGHT THEATER THEMES
+       ======================================================================= */
+    :root {
+      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      --crimson: #e11d48;
+      --crimson-dark: #be123c;
+      --crimson-glow: rgba(225, 29, 72, 0.3);
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+
+      --podium-gold: #fbbf24;
+      --podium-silver: #cbd5e1;
+      --podium-bronze: #d97706;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --radius-pill: 9999px;
+
+      --ease: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :root[data-theme="dark"] {
+      --bg-stage: #09090d;
+      --bg-surface: #111118;
+      --bg-elevated: #181822;
+      --bg-input: #0d0d13;
+      --bg-hover: #21212e;
+
+      --text-primary: #f8f5ef;
+      --text-secondary: #c5bdb0;
+      --text-muted: #8b8277;
+
+      --border-subtle: rgba(248, 245, 239, 0.11);
+      --border-accent: rgba(251, 191, 36, 0.36);
+
+      --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.52);
+      --shadow-modal: 0 28px 68px rgba(0, 0, 0, 0.78);
+
+      --stage-backdrop:
+        radial-gradient(ellipse 85% 40% at 50% -6%, rgba(225, 29, 72, 0.24), transparent 70%),
+        radial-gradient(ellipse 60% 30% at 12% 0%, rgba(245, 158, 11, 0.12), transparent 65%),
+        radial-gradient(ellipse 60% 30% at 88% 0%, rgba(245, 158, 11, 0.12), transparent 65%),
+        linear-gradient(180deg, #110b12 0%, #09090d 36%, #09090d 100%);
+
+      --movie-bg: rgba(225, 29, 72, 0.16);
+      --movie-fg: #fda4af;
+      --series-bg: rgba(245, 158, 11, 0.16);
+      --series-fg: #fcd34d;
+      --genre-bg: rgba(168, 85, 247, 0.16);
+      --genre-fg: #e9d5ff;
+      --meta-bg: rgba(248, 245, 239, 0.06);
+      --meta-fg: #d6cec2;
+
+      --pro-bg: rgba(16, 185, 129, 0.1);
+      --pro-border: rgba(52, 211, 153, 0.28);
+      --pro-fg: #6ee7b7;
+
+      --con-bg: rgba(244, 63, 94, 0.1);
+      --con-border: rgba(251, 113, 133, 0.28);
+      --con-fg: #fda4af;
+
+      --review-bg: rgba(251, 191, 36, 0.07);
+      --review-border: rgba(251, 191, 36, 0.24);
+    }
+
+    :root[data-theme="light"] {
+      --bg-stage: #faf7f2;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f3ede2;
+      --bg-input: #fcf9f4;
+      --bg-hover: #eae1d1;
+
+      --text-primary: #1a1317;
+      --text-secondary: #4a3f44;
+      --text-muted: #786a70;
+
+      --border-subtle: rgba(26, 19, 23, 0.12);
+      --border-accent: rgba(190, 18, 60, 0.34);
+
+      --shadow-card: 0 10px 24px rgba(26, 19, 23, 0.06);
+      --shadow-modal: 0 24px 56px rgba(26, 19, 23, 0.18);
+
+      --stage-backdrop:
+        radial-gradient(ellipse 85% 36% at 50% -6%, rgba(225, 29, 72, 0.11), transparent 70%),
+        radial-gradient(ellipse 60% 26% at 12% 0%, rgba(245, 158, 11, 0.11), transparent 65%),
+        radial-gradient(ellipse 60% 26% at 88% 0%, rgba(245, 158, 11, 0.11), transparent 65%),
+        linear-gradient(180deg, #fff8ee 0%, #faf7f2 34%, #faf7f2 100%);
+
+      --movie-bg: rgba(190, 18, 60, 0.1);
+      --movie-fg: #be123c;
+      --series-bg: rgba(180, 83, 9, 0.12);
+      --series-fg: #92400e;
+      --genre-bg: rgba(126, 34, 206, 0.1);
+      --genre-fg: #6b21a8;
+      --meta-bg: rgba(26, 19, 23, 0.055);
+      --meta-fg: #3e3438;
+
+      --pro-bg: rgba(5, 150, 105, 0.08);
+      --pro-border: rgba(5, 150, 105, 0.24);
+      --pro-fg: #065f46;
+
+      --con-bg: rgba(190, 18, 60, 0.08);
+      --con-border: rgba(190, 18, 60, 0.24);
+      --con-fg: #9f1239;
+
+      --review-bg: rgba(245, 158, 11, 0.09);
+      --review-border: rgba(217, 119, 6, 0.26);
+    }
+
+    /* =======================================================================
+       2. GLOBAL RESET & FLUID LAYOUT
+       ======================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background: var(--stage-backdrop);
+      background-color: var(--bg-stage);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 14px 56px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 26px 22px 68px;
+      }
+    }
+
+    /* =======================================================================
+       3. HEADER, BRANDING & KPI SUMMARY CARDS
+       ======================================================================= */
+    .marquee-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .marquee-header::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--crimson), var(--amber-bright), var(--crimson));
+    }
+
+    @media (min-width: 768px) {
+      .marquee-header {
+        padding: 24px 26px;
+      }
+    }
+
+    .header-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 880px) {
+      .header-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .emblem-frame {
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #240710, #100c14);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      box-shadow: 0 8px 24px var(--crimson-glow);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-title-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .brand-byline {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .version-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--amber-soft);
+      color: var(--amber-bright);
+      border: 1px solid var(--border-accent);
+    }
+
+    :root[data-theme="light"] .version-pill {
+      color: #92400e;
+    }
+
+    .brand-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+    }
+
+    .lang-btn {
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      transition: background var(--ease), color var(--ease);
+    }
+
+    .lang-btn.is-active {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #ffffff;
+    }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: background var(--ease), border-color var(--ease), transform var(--ease);
+    }
+
+    .ghost-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-accent);
+      transform: translateY(-1px);
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #f43f5e 0%, var(--crimson) 55%, var(--crimson-dark) 100%);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 6px 20px var(--crimson-glow);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: transform var(--ease), box-shadow var(--ease), filter var(--ease);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 26px var(--crimson-glow);
+    }
+
+    .kpi-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 1.42rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .kpi-sub {
+      margin-top: 2px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-value.amber {
+      color: var(--amber-bright);
+    }
+
+    :root[data-theme="light"] .kpi-value.amber {
+      color: #b45309;
+    }
+
+    /* =======================================================================
+       4. FILTERS, SEARCH, SORT & BACKUP / EXPORT TOOLBAR
+       ======================================================================= */
+    .filter-panel {
+      margin-top: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .type-segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--bg-input);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .type-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: background var(--ease), color var(--ease);
+    }
+
+    .type-btn.is-active {
+      background: var(--amber-bright);
+      color: #171104;
+    }
+
+    .filter-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .filter-controls {
+        grid-template-columns: 1.6fr 1fr 1fr;
+      }
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+      transition: border-color var(--ease), box-shadow var(--ease);
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px var(--amber-soft);
+    }
+
+    .field-textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .backup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: background var(--ease), border-color var(--ease), color var(--ease);
+    }
+
+    .tool-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-accent);
+      color: var(--text-primary);
+    }
+
+    .tool-btn.danger:hover {
+      border-color: rgba(244, 63, 94, 0.5);
+      color: var(--con-fg);
+    }
+
+    /* =======================================================================
+       5. RANKING CARDS & SUB-RATING BREAKDOWN
+       ======================================================================= */
+    .ranking-section {
+      margin-top: 20px;
+    }
+
+    .ranking-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .ranking-heading {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ranking-count {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .movie-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      transition: border-color var(--ease);
+    }
+
+    .movie-card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .movie-card.rank-1 {
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .movie-card.rank-2 {
+      border-color: rgba(203, 213, 225, 0.45);
+    }
+
+    .movie-card.rank-3 {
+      border-color: rgba(217, 119, 6, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 740px) {
+      .card-top {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+    }
+
+    .card-identity {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .podium-badge {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      font-weight: 900;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .podium-badge.gold {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #181104;
+      border-color: transparent;
+    }
+
+    .podium-badge.silver {
+      background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+      color: #0f172a;
+      border-color: transparent;
+    }
+
+    .podium-badge.bronze {
+      background: linear-gradient(135deg, #f59e0b, #92400e);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 850;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .meta-pills {
+      margin-top: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .pill-movie {
+      background: var(--movie-bg);
+      color: var(--movie-fg);
+    }
+
+    .pill-series {
+      background: var(--series-bg);
+      color: var(--series-fg);
+    }
+
+    .pill-genre {
+      background: var(--genre-bg);
+      color: var(--genre-fg);
+    }
+
+    .pill-meta {
+      background: var(--meta-bg);
+      color: var(--meta-fg);
+    }
+
+    .score-callout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      flex-shrink: 0;
+    }
+
+    .score-num {
+      font-family: var(--font-mono);
+      font-size: 1.48rem;
+      font-weight: 900;
+      color: var(--amber-bright);
+      line-height: 1;
+    }
+
+    :root[data-theme="light"] .score-num {
+      color: #b45309;
+    }
+
+    .score-denom {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .stars-row {
+      color: var(--amber-bright);
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    :root[data-theme="light"] .stars-row {
+      color: #d97706;
+    }
+
+    .breakdown-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .breakdown-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .breakdown-toggle {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--amber);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--amber-soft);
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .sub-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 920px) {
+      .sub-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .sub-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .sub-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .sub-val {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .sub-bar-track {
+      margin-top: 5px;
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background: rgba(128, 128, 128, 0.18);
+      overflow: hidden;
+    }
+
+    .sub-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--crimson), var(--amber-bright));
+    }
+
+    .sub-stars {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      color: var(--amber-bright);
+    }
+
+    :root[data-theme="light"] .sub-stars {
+      color: #d97706;
+    }
+
+    .notes-layout {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .notes-layout {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .note-card.span-all {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .note-card {
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+    }
+
+    .note-card.pros {
+      background: var(--pro-bg);
+      border-color: var(--pro-border);
+    }
+
+    .note-card.cons {
+      background: var(--con-bg);
+      border-color: var(--con-border);
+    }
+
+    .note-card.review {
+      background: var(--review-bg);
+      border-color: var(--review-border);
+    }
+
+    .note-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .note-card.pros .note-label { color: var(--pro-fg); }
+    .note-card.cons .note-label { color: var(--con-fg); }
+    .note-card.review .note-label { color: var(--amber); }
+
+    .note-text {
+      margin: 0;
+      font-size: 0.88rem;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .card-actions {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .item-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      transition: background var(--ease), border-color var(--ease);
+    }
+
+    .item-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-accent);
+    }
+
+    .item-btn.del:hover {
+      background: var(--con-bg);
+      border-color: var(--con-border);
+      color: var(--con-fg);
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-accent);
+      border-radius: var(--radius-xl);
+    }
+
+    /* =======================================================================
+       6. MODALS, TOAST & FOOTER
+       ======================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 120;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 740px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-modal);
+    }
+
+    @media (min-width: 640px) {
+      .modal-dialog {
+        padding: 26px;
+      }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-heading {
+      margin: 0;
+      font-size: 1.22rem;
+      font-weight: 850;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 1rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-form {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 620px) {
+      .row-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .row-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .chips-strip {
+      margin-top: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all var(--ease);
+    }
+
+    .chip-btn:hover,
+    .chip-btn.is-active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber-bright);
+    }
+
+    :root[data-theme="light"] .chip-btn.is-active {
+      color: #92400e;
+    }
+
+    .subratings-editor {
+      background: var(--bg-input);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    .avg-preview-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .avg-preview-num {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--amber-bright);
+    }
+
+    :root[data-theme="light"] .avg-preview-num {
+      color: #b45309;
+    }
+
+    .criteria-row {
+      padding: 10px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .criteria-row:first-of-type {
+      border-top: 0;
+      padding-top: 2px;
+    }
+
+    .criteria-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .criteria-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .criteria-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .criteria-stars {
+      font-size: 0.82rem;
+      color: var(--amber-bright);
+    }
+
+    :root[data-theme="light"] .criteria-stars {
+      color: #d97706;
+    }
+
+    .criteria-num {
+      width: 68px;
+      padding: 4px 7px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .criteria-range {
+      width: 100%;
+      accent-color: var(--crimson);
+      cursor: pointer;
+    }
+
+    .modal-foot {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-cancel {
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-modal);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 220;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-msg.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .site-footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+      }
+      .no-print, .header-actions, .filter-panel, .card-actions, .breakdown-toggle {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .marquee-header, .movie-card, .breakdown-box, .note-card, .sub-item {
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #111111 !important;
+        border-color: #cccccc !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- =====================================================================
+         HEADER & KPI SUMMARY
+         ===================================================================== -->
+    <header class="marquee-header">
+      <div class="header-row">
+        <div class="brand-group">
+          <div class="emblem-frame" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="42" height="42" rx="12" fill="#e11d48" />
+              <rect x="6" y="6" width="36" height="36" rx="9.5" stroke="#fbbf24" stroke-width="1.6" stroke-opacity="0.85" />
+              <circle cx="9.5" cy="11" r="1.4" fill="#fbbf24" />
+              <circle cx="9.5" cy="24" r="1.4" fill="#fbbf24" />
+              <circle cx="9.5" cy="37" r="1.4" fill="#fbbf24" />
+              <path d="M16.5 12H34V17.4H22.5V21.7H31.5V26.9H22.5V36.5H16.5V12Z" fill="#ffffff" />
+              <path d="M22.5 17.4H34V19.6H22.5V17.4Z" fill="#fbbf24" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title-line">
+              <h1 class="brand-title" data-i18n="appTitle">FSL Cinema</h1>
+              <span class="brand-byline" data-i18n="byline">by Fran SaLou</span>
+              <span class="version-pill">v1.5.0</span>
+            </div>
+            <p class="brand-subtitle" data-i18n="subtitle">Ranking personal de películas y series con promedio por categorías</p>
+          </div>
+        </div>
+
+        <div class="header-actions no-print">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="es">ES</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="pt">PT</button>
+          </div>
+
+          <button type="button" class="ghost-btn" id="themeToggleBtn">
+            <span id="themeIcon">☀️</span>
+            <span id="themeText" data-i18n="lightMode">Claro</span>
+          </button>
+
+          <button type="button" class="cta-btn" id="newEntryBtn">
+            <span>+</span>
+            <span data-i18n="newEntry">Nueva entrada</span>
+          </button>
+        </div>
+      </div>
+
+      <section class="kpi-grid" aria-label="Summary KPIs">
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiTotal">Total títulos</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+          <div class="kpi-sub" id="kpiSplit">0 · 0</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiMoviesSeries">Películas vs. Series</div>
+          <div class="kpi-value" id="kpiMoviesVsSeries">0 / 0</div>
+          <div class="kpi-sub" id="kpiRatioLabel">—</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiAvg">Promedio general</div>
+          <div class="kpi-value amber" id="kpiAvg">0.0</div>
+          <div class="kpi-sub" id="kpiAvgStars">☆☆☆☆☆</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiTop">Mejor puntaje</div>
+          <div class="kpi-value amber" id="kpiTopScore">0.0</div>
+          <div class="kpi-sub" id="kpiTopTitle">—</div>
+        </div>
+      </section>
+    </header>
+
+    <!-- =====================================================================
+         FILTERS, SEARCH, SORT & BACKUP / EXPORT TOOLBAR
+         ===================================================================== -->
+    <section class="filter-panel no-print" aria-label="Filters and actions">
+      <div class="type-segmented" role="group" aria-label="Type filter">
+        <button type="button" class="type-btn is-active" data-type="all" data-i18n="filterAll">Todos</button>
+        <button type="button" class="type-btn" data-type="movie" data-i18n="filterMovies">Películas</button>
+        <button type="button" class="type-btn" data-type="series" data-i18n="filterSeries">Series</button>
+      </div>
+
+      <div class="filter-controls">
+        <input
+          type="search"
+          id="searchInput"
+          class="field-input"
+          data-i18n-placeholder="searchPlaceholder"
+          placeholder="Buscar título, género, plataforma, reseña, lo bueno o lo malo..."
+        />
+
+        <select id="genreFilter" class="field-select" aria-label="Genre filter">
+          <option value="__ALL__" data-i18n="allGenres">Todos los géneros</option>
+        </select>
+
+        <select id="sortSelect" class="field-select" aria-label="Sort order">
+          <option value="score_desc" data-i18n="sortScoreDesc">Puntaje: mayor a menor</option>
+          <option value="score_asc" data-i18n="sortScoreAsc">Puntaje: menor a mayor</option>
+          <option value="date_desc" data-i18n="sortDateDesc">Fecha: más recientes</option>
+          <option value="date_asc" data-i18n="sortDateAsc">Fecha: más antiguos</option>
+          <option value="title_asc" data-i18n="sortTitleAsc">Título (A–Z)</option>
+        </select>
+      </div>
+
+      <div class="backup-bar">
+        <button type="button" class="tool-btn" id="exportJsonBtn" data-i18n="exportJson">⬇️ Exportar JSON</button>
+        <button type="button" class="tool-btn" id="copyJsonBtn" data-i18n="copyJson">📋 Copiar JSON</button>
+        <button type="button" class="tool-btn" id="importJsonBtn" data-i18n="importJson">⬆️ Importar JSON</button>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+        <button type="button" class="tool-btn" id="exportPngBtn" data-i18n="exportPng">🖼️ Exportar PNG</button>
+        <button type="button" class="tool-btn" id="printPdfBtn" data-i18n="printPdf">🖨️ Imprimir / PDF</button>
+        <button type="button" class="tool-btn" id="loadSamplesBtn" data-i18n="loadSamples">🎬 Cargar ejemplos</button>
+        <button type="button" class="tool-btn danger" id="clearAllBtn" data-i18n="clearAll">🗑️ Borrar todo</button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         RANKING LIST
+         ===================================================================== -->
+    <main class="ranking-section">
+      <div class="ranking-header">
+        <h2 class="ranking-heading">
+          <span>🏆</span>
+          <span data-i18n="rankingTitle">Ranking</span>
+        </h2>
+        <span class="ranking-count" id="rankingCount">0</span>
+      </div>
+
+      <div id="cardsList" class="cards-list"></div>
+    </main>
+
+    <footer class="site-footer no-print">
+      <span>FSL Cinema · by Fran SaLou</span>
+      <span>•</span>
+      <span class="version-pill">v1.5.0</span>
+      <span>•</span>
+      <span data-i18n="footerInfo">Listo para GitHub Pages y uso offline con respaldo automático</span>
+    </footer>
+  </div>
+
+  <!-- =======================================================================
+       ADD / EDIT MODAL
+       ======================================================================= -->
+  <div class="modal-overlay" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryModalHeading">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 class="modal-heading" id="entryModalHeading" data-i18n="modalAddHeading">Nueva entrada</h2>
+        <button type="button" class="close-btn" id="closeEntryModal" aria-label="Close">✕</button>
+      </div>
+
+      <form id="entryForm" class="modal-form" novalidate>
+        <input type="hidden" id="editIdInput" />
+
+        <div>
+          <label for="titleInput" class="input-label" data-i18n="labelTitle">Título *</label>
+          <input
+            type="text"
+            id="titleInput"
+            class="field-input"
+            maxlength="140"
+            required
+            data-i18n-placeholder="phTitle"
+            placeholder="Ej. Dune: Parte Dos, Severance..."
+          />
+        </div>
+
+        <div class="row-3">
+          <div>
+            <label for="typeInput" class="input-label" data-i18n="labelType">Tipo</label>
+            <select id="typeInput" class="field-select">
+              <option value="movie" data-i18n="typeMovie">Película</option>
+              <option value="series" data-i18n="typeSeries">Serie</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="durationInput" class="input-label" data-i18n="labelDuration">Duración</label>
+            <input
+              type="text"
+              id="durationInput"
+              class="field-input"
+              maxlength="60"
+              data-i18n-placeholder="phDuration"
+              placeholder="Ej. 2h 28m, 48m/ep, 8 eps"
+            />
+          </div>
+
+          <div>
+            <label for="watchDateInput" class="input-label" data-i18n="labelWatchDate">Fecha vista</label>
+            <input type="date" id="watchDateInput" class="field-input" />
+          </div>
+        </div>
+
+        <div class="chips-strip" id="durationChips"></div>
+
+        <div class="row-2">
+          <div>
+            <label for="platformInput" class="input-label" data-i18n="labelPlatform">Plataforma</label>
+            <input
+              type="text"
+              id="platformInput"
+              class="field-input"
+              maxlength="80"
+              list="platformSuggestions"
+              data-i18n-placeholder="phPlatform"
+              placeholder="Netflix, Prime Video, Max, Disney+, Apple TV+, Cine..."
+            />
+            <datalist id="platformSuggestions">
+              <option value="Netflix"></option>
+              <option value="Prime Video"></option>
+              <option value="Max"></option>
+              <option value="Disney+"></option>
+              <option value="Apple TV+"></option>
+              <option value="Cine"></option>
+            </datalist>
+            <div class="chips-strip" id="platformChips"></div>
+          </div>
+
+          <div>
+            <label for="genreInput" class="input-label" data-i18n="labelGenre">Género</label>
+            <input
+              type="text"
+              id="genreInput"
+              class="field-input"
+              maxlength="60"
+              list="genreSuggestions"
+              data-i18n-placeholder="phGenre"
+              placeholder="Ej. Ciencia Ficción, Thriller, Drama..."
+            />
+            <datalist id="genreSuggestions"></datalist>
+            <div class="chips-strip" id="genreChips"></div>
+          </div>
+        </div>
+
+        <!-- 5 Sub-Ratings & Automatic Live Average -->
+        <div class="subratings-editor">
+          <div class="avg-preview-bar">
+            <div>
+              <div class="input-label" style="margin-bottom:2px;" data-i18n="liveAvgLabel">Promedio automático (5 categorías)</div>
+              <div class="stars-row" id="liveAvgStars">★★★★☆</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="avg-preview-num" id="liveAvgValue">8.0</span>
+              <span class="score-denom"> / 10.0</span>
+            </div>
+          </div>
+
+          <div id="criteriaList"></div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="prosInput" class="input-label" data-i18n="labelPros">Lo bueno</label>
+            <textarea
+              id="prosInput"
+              class="field-textarea"
+              maxlength="400"
+              data-i18n-placeholder="phPros"
+              placeholder="Puntos altos, dirección, ritmo, escenas destacadas..."
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="consInput" class="input-label" data-i18n="labelCons">Lo malo</label>
+            <textarea
+              id="consInput"
+              class="field-textarea"
+              maxlength="400"
+              data-i18n-placeholder="phCons"
+              placeholder="Puntos flojos, ritmo irregular, aspectos a mejorar..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div>
+          <label for="reviewInput" class="input-label" data-i18n="labelReview">Reseña</label>
+          <textarea
+            id="reviewInput"
+            class="field-textarea"
+            maxlength="800"
+            data-i18n-placeholder="phReview"
+            placeholder="Tu reseña y recomendación general..."
+          ></textarea>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn-cancel" id="cancelEntryBtn" data-i18n="cancel">Cancelar</button>
+          <button type="submit" class="cta-btn" data-i18n="saveEntry">Guardar entrada</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       CONFIRMATION & IMPORT MODAL
+       ======================================================================= -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalHeading">
+    <div class="modal-dialog" style="max-width: 540px;">
+      <div class="modal-head">
+        <h2 class="modal-heading" id="confirmModalHeading"></h2>
+        <button type="button" class="close-btn" id="closeConfirmModal" aria-label="Close">✕</button>
+      </div>
+      <div id="confirmModalBody" style="margin-top: 14px;"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn-cancel" id="confirmCancelBtn" data-i18n="cancel">Cancelar</button>
+        <button type="button" class="cta-btn" id="confirmOkBtn" data-i18n="confirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         PERSISTENCE WITH AUTOMATIC IN-MEMORY FALLBACK
+         ===================================================================== */
+      const memoryFallback = new Map();
+
+      function readStorage(key) {
+        try {
+          if (window.localStorage) {
+            const v = window.localStorage.getItem(key);
+            if (v !== null) return v;
+          }
+        } catch (_err) {
+          // Fallback to in-memory map when storage is restricted
+        }
+        return memoryFallback.has(key) ? memoryFallback.get(key) : null;
+      }
+
+      function writeStorage(key, value) {
+        const str = String(value);
+        memoryFallback.set(key, str);
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, str);
+          }
+        } catch (_err) {
+          // Keep operating cleanly from memoryFallback
+        }
+      }
+
+      /* =====================================================================
+         CONSTANTS, CRITERIA & I18N DICTIONARIES (ES / EN / PT)
+         ===================================================================== */
+      const APP_VERSION = "v1.5.0";
+      const STORAGE = {
+        ENTRIES: "fsl_cinema_entries_v150",
+        LANG: "fsl_cinema_lang_v150",
+        THEME: "fsl_cinema_theme_v150"
+      };
+
+      const CRITERIA = ["historia", "escenografia", "actores", "extras", "efectos"];
+
+      const I18N = {
+        es: {
+          appTitle: "FSL Cinema",
+          byline: "by Fran SaLou",
+          subtitle: "Ranking personal de películas y series con promedio por categorías",
+          lightMode: "Claro",
+          darkMode: "Oscuro",
+          newEntry: "Nueva entrada",
+          kpiTotal: "Total títulos",
+          kpiMoviesSeries: "Películas vs. Series",
+          kpiAvg: "Promedio general",
+          kpiTop: "Mejor puntaje",
+          moviesLabel: "películas",
+          seriesLabel: "series",
+          filterAll: "Todos",
+          filterMovies: "Películas",
+          filterSeries: "Series",
+          searchPlaceholder: "Buscar título, género, plataforma, reseña, lo bueno o lo malo...",
+          allGenres: "Todos los géneros",
+          sortScoreDesc: "Puntaje: mayor a menor",
+          sortScoreAsc: "Puntaje: menor a mayor",
+          sortDateDesc: "Fecha: más recientes",
+          sortDateAsc: "Fecha: más antiguos",
+          sortTitleAsc: "Título (A–Z)",
+          exportJson: "⬇️ Exportar JSON",
+          copyJson: "📋 Copiar JSON",
+          importJson: "⬆️ Importar JSON",
+          exportPng: "🖼️ Exportar PNG",
+          printPdf: "🖨️ Imprimir / PDF",
+          loadSamples: "🎬 Cargar ejemplos",
+          clearAll: "🗑️ Borrar todo",
+          rankingTitle: "Ranking",
+          footerInfo: "Listo para GitHub Pages y uso offline con respaldo automático",
+          modalAddHeading: "Nueva entrada",
+          modalEditHeading: "Editar entrada",
+          labelTitle: "Título *",
+          phTitle: "Ej. Dune: Parte Dos, Severance...",
+          labelType: "Tipo",
+          typeMovie: "Película",
+          typeSeries: "Serie",
+          labelDuration: "Duración",
+          phDuration: "Ej. 2h 28m, 48m/ep, 8 eps",
+          durationPresets: ["1h 45m", "2h 28m", "2h 46m", "48m/ep", "8 eps", "2 temporadas"],
+          labelWatchDate: "Fecha vista",
+          labelPlatform: "Plataforma",
+          phPlatform: "Netflix, Prime Video, Max, Disney+, Apple TV+, Cine...",
+          platformPresets: ["Netflix", "Prime Video", "Max", "Disney+", "Apple TV+", "Cine"],
+          labelGenre: "Género",
+          phGenre: "Ej. Ciencia Ficción, Thriller, Drama...",
+          genrePresets: [
+            "Acción", "Drama", "Ciencia Ficción", "Thriller", "Comedia",
+            "Terror", "Animación", "Aventura", "Misterio", "Crimen"
+          ],
+          criteriaNames: {
+            historia: "Historia",
+            escenografia: "Escenografía",
+            actores: "Actores",
+            extras: "Extras",
+            efectos: "Efectos"
+          },
+          liveAvgLabel: "Promedio automático (5 categorías)",
+          breakdownHeading: "Desglose por categorías",
+          showDetails: "Ver desglose",
+          hideDetails: "Ocultar desglose",
+          labelPros: "Lo bueno",
+          phPros: "Puntos altos, dirección, ritmo, escenas destacadas...",
+          labelCons: "Lo malo",
+          phCons: "Puntos flojos, ritmo irregular, aspectos a mejorar...",
+          labelReview: "Reseña",
+          phReview: "Tu reseña y recomendación general...",
+          cancel: "Cancelar",
+          saveEntry: "Guardar entrada",
+          confirm: "Confirmar",
+          edit: "✏️ Editar",
+          delete: "🗑️ Eliminar",
+          emptyHeading: "No hay entradas para este filtro",
+          emptySub: "Creá una nueva entrada, cambiá los filtros o cargá los ejemplos.",
+          toastTitleMissing: "Ingresá un título antes de guardar.",
+          toastSaved: "Entrada guardada en el ranking.",
+          toastDeleted: "Entrada eliminada.",
+          toastJsonCopied: "JSON copiado al portapapeles.",
+          toastJsonExported: "JSON exportado correctamente.",
+          toastJsonImported: "Ranking importado correctamente.",
+          toastJsonBad: "El JSON no es válido o no contiene entradas.",
+          toastPngExported: "Imagen PNG del ranking descargada.",
+          toastSamplesLoaded: "Ejemplos cargados.",
+          toastCleared: "Ranking vaciado.",
+          importHeading: "Importar JSON",
+          importPrompt: "Elegí un archivo .json o pegá el JSON abajo:",
+          chooseFile: "Elegir archivo .json",
+          delHeading: "Eliminar entrada",
+          delMsg: (t) => `¿Eliminar "${t}" del ranking?`,
+          samplesHeading: "Cargar ejemplos",
+          samplesMsg: "¿Reemplazar la lista actual por los ejemplos iniciales?",
+          clearHeading: "Borrar todo",
+          clearMsg: "¿Seguro que querés borrar todas las entradas del ranking?",
+          samples: [
+            {
+              title: "Dune: Parte Dos",
+              type: "movie",
+              genre: "Ciencia Ficción",
+              duration: "2h 46m",
+              platform: "Max",
+              watchDate: "2026-11-18",
+              scores: { historia: 8.5, escenografia: 9.5, actores: 9.0, extras: 9.0, efectos: 9.5 },
+              pros: "Escala monumental, fotografía imponente y diseño sonoro envolvente.",
+              cons: "El tramo final resuelve rápido algunas subtramas.",
+              review: "Cine épico en estado puro con una puesta en escena inolvidable."
+            },
+            {
+              title: "Severance",
+              type: "series",
+              genre: "Thriller",
+              duration: "48m/ep",
+              platform: "Apple TV+",
+              watchDate: "2026-10-29",
+              scores: { historia: 9.5, escenografia: 9.5, actores: 9.0, extras: 8.5, efectos: 8.0 },
+              pros: "Premisa inquietante, dirección de arte precisa y tensión sostenida.",
+              cons: "Deja varios misterios centrales abiertos entre temporadas.",
+              review: "Thriller psicológico hipnótico, elegante y muy bien escrito."
+            },
+            {
+              title: "Parasite",
+              type: "movie",
+              genre: "Drama",
+              duration: "2h 12m",
+              platform: "Prime Video",
+              watchDate: "2026-09-14",
+              scores: { historia: 9.5, escenografia: 9.0, actores: 9.5, extras: 8.5, efectos: 8.0 },
+              pros: "Guion afiladísimo, transiciones de tono limpias y elenco brillante.",
+              cons: "Quien espere humor liviano todo el tiempo puede sorprenderse.",
+              review: "Relato tenso y certero que mantiene la atención de inicio a fin."
+            },
+            {
+              title: "The Bear",
+              type: "series",
+              genre: "Drama",
+              duration: "8 eps",
+              platform: "Disney+",
+              watchDate: "2026-08-22",
+              scores: { historia: 8.5, escenografia: 8.5, actores: 9.5, extras: 8.5, efectos: 7.5 },
+              pros: "Actuaciones intensas y escenas de cocina llenas de urgencia.",
+              cons: "La presión constante puede resultar pesada en maratones largos.",
+              review: "Retrato vibrante sobre vocación, presión y vínculos familiares."
+            }
+          ]
+        },
+        en: {
+          appTitle: "FSL Cinema",
+          byline: "by Fran SaLou",
+          subtitle: "Personal movie & series ranking with category averages",
+          lightMode: "Light",
+          darkMode: "Dark",
+          newEntry: "New Entry",
+          kpiTotal: "Total Titles",
+          kpiMoviesSeries: "Movies vs. Series",
+          kpiAvg: "Overall Average",
+          kpiTop: "Top Score",
+          moviesLabel: "movies",
+          seriesLabel: "series",
+          filterAll: "All",
+          filterMovies: "Movies",
+          filterSeries: "Series",
+          searchPlaceholder: "Search title, genre, platform, review, pros or cons...",
+          allGenres: "All genres",
+          sortScoreDesc: "Score: high to low",
+          sortScoreAsc: "Score: low to high",
+          sortDateDesc: "Watch date: newest",
+          sortDateAsc: "Watch date: oldest",
+          sortTitleAsc: "Title (A–Z)",
+          exportJson: "⬇️ Export JSON",
+          copyJson: "📋 Copy JSON",
+          importJson: "⬆️ Import JSON",
+          exportPng: "🖼️ Export PNG",
+          printPdf: "🖨️ Print / PDF",
+          loadSamples: "🎬 Reset demo",
+          clearAll: "🗑️ Clear all",
+          rankingTitle: "Ranking",
+          footerInfo: "Ready for GitHub Pages and offline use with safe fallback",
+          modalAddHeading: "New Entry",
+          modalEditHeading: "Edit Entry",
+          labelTitle: "Title *",
+          phTitle: "e.g. Dune: Part Two, Severance...",
+          labelType: "Type",
+          typeMovie: "Movie",
+          typeSeries: "Series",
+          labelDuration: "Duration",
+          phDuration: "e.g. 2h 28m, 48m/ep, 8 eps",
+          durationPresets: ["1h 45m", "2h 28m", "2h 46m", "48m/ep", "8 eps", "2 seasons"],
+          labelWatchDate: "Watch Date",
+          labelPlatform: "Platform",
+          phPlatform: "Netflix, Prime Video, Max, Disney+, Apple TV+, Theater...",
+          platformPresets: ["Netflix", "Prime Video", "Max", "Disney+", "Apple TV+", "Theater"],
+          labelGenre: "Genre",
+          phGenre: "e.g. Sci-Fi, Thriller, Drama...",
+          genrePresets: [
+            "Action", "Drama", "Sci-Fi", "Thriller", "Comedy",
+            "Horror", "Animation", "Adventure", "Mystery", "Crime"
+          ],
+          criteriaNames: {
+            historia: "Story",
+            escenografia: "Set Design",
+            actores: "Acting",
+            extras: "Extras",
+            efectos: "Effects"
+          },
+          liveAvgLabel: "Automatic average (5 categories)",
+          breakdownHeading: "Category Breakdown",
+          showDetails: "Show breakdown",
+          hideDetails: "Hide breakdown",
+          labelPros: "Pros",
+          phPros: "Highlights, direction, pacing, standout scenes...",
+          labelCons: "Cons",
+          phCons: "Weak spots, uneven pacing, areas to improve...",
+          labelReview: "Review",
+          phReview: "Your overall review and recommendation...",
+          cancel: "Cancel",
+          saveEntry: "Save Entry",
+          confirm: "Confirm",
+          edit: "✏️ Edit",
+          delete: "🗑️ Delete",
+          emptyHeading: "No entries match your filters",
+          emptySub: "Add a new entry, adjust your filters, or load sample titles.",
+          toastTitleMissing: "Please enter a title before saving.",
+          toastSaved: "Entry saved to ranking.",
+          toastDeleted: "Entry deleted.",
+          toastJsonCopied: "JSON copied to clipboard.",
+          toastJsonExported: "JSON file exported.",
+          toastJsonImported: "Ranking imported successfully.",
+          toastJsonBad: "Invalid JSON or missing entries list.",
+          toastPngExported: "Ranking PNG image downloaded.",
+          toastSamplesLoaded: "Sample entries loaded.",
+          toastCleared: "Ranking cleared.",
+          importHeading: "Import JSON",
+          importPrompt: "Pick a .json file or paste JSON below:",
+          chooseFile: "Choose .json file",
+          delHeading: "Delete Entry",
+          delMsg: (t) => `Remove "${t}" from your ranking?`,
+          samplesHeading: "Reset Demo",
+          samplesMsg: "Replace current entries with sample movies and series?",
+          clearHeading: "Clear All",
+          clearMsg: "Delete every entry from your ranking?",
+          samples: [
+            {
+              title: "Dune: Part Two",
+              type: "movie",
+              genre: "Sci-Fi",
+              duration: "2h 46m",
+              platform: "Max",
+              watchDate: "2026-11-18",
+              scores: { historia: 8.5, escenografia: 9.5, actores: 9.0, extras: 9.0, efectos: 9.5 },
+              pros: "Monumental scale, striking cinematography, and immersive sound.",
+              cons: "Final act moves quickly through a few subplots.",
+              review: "Large-scale theatrical spectacle with confident direction."
+            },
+            {
+              title: "Severance",
+              type: "series",
+              genre: "Thriller",
+              duration: "48m/ep",
+              platform: "Apple TV+",
+              watchDate: "2026-10-29",
+              scores: { historia: 9.5, escenografia: 9.5, actores: 9.0, extras: 8.5, efectos: 8.0 },
+              pros: "Haunting premise, sharp production design, and steady tension.",
+              cons: "Leaves big mysteries unresolved between seasons.",
+              review: "Gripping psychological thriller with unmistakable visual style."
+            },
+            {
+              title: "Parasite",
+              type: "movie",
+              genre: "Drama",
+              duration: "2h 12m",
+              platform: "Prime Video",
+              watchDate: "2026-09-14",
+              scores: { historia: 9.5, escenografia: 9.0, actores: 9.5, extras: 8.5, efectos: 8.0 },
+              pros: "Razor-sharp script, smooth tonal shifts, and standout cast.",
+              cons: "Viewers expecting light comedy throughout may be surprised.",
+              review: "Taut, clever storytelling that holds attention from start to finish."
+            },
+            {
+              title: "The Bear",
+              type: "series",
+              genre: "Drama",
+              duration: "8 eps",
+              platform: "Disney+",
+              watchDate: "2026-08-22",
+              scores: { historia: 8.5, escenografia: 8.5, actores: 9.5, extras: 8.5, efectos: 7.5 },
+              pros: "Intense performances and high-energy kitchen sequences.",
+              cons: "Constant pressure can feel heavy during long binges.",
+              review: "Vibrant portrait of craft, pressure, and family dynamics."
+            }
+          ]
+        },
+        pt: {
+          appTitle: "FSL Cinema",
+          byline: "by Fran SaLou",
+          subtitle: "Ranking pessoal de filmes e séries com média por categorias",
+          lightMode: "Claro",
+          darkMode: "Escuro",
+          newEntry: "Nova entrada",
+          kpiTotal: "Total de títulos",
+          kpiMoviesSeries: "Filmes vs. Séries",
+          kpiAvg: "Média geral",
+          kpiTop: "Maior nota",
+          moviesLabel: "filmes",
+          seriesLabel: "séries",
+          filterAll: "Todos",
+          filterMovies: "Filmes",
+          filterSeries: "Séries",
+          searchPlaceholder: "Buscar título, gênero, plataforma, resenha, prós ou contras...",
+          allGenres: "Todos os gêneros",
+          sortScoreDesc: "Nota: maior para menor",
+          sortScoreAsc: "Nota: menor para maior",
+          sortDateDesc: "Data: mais recentes",
+          sortDateAsc: "Data: mais antigos",
+          sortTitleAsc: "Título (A–Z)",
+          exportJson: "⬇️ Exportar JSON",
+          copyJson: "📋 Copiar JSON",
+          importJson: "⬆️ Importar JSON",
+          exportPng: "🖼️ Exportar PNG",
+          printPdf: "🖨️ Imprimir / PDF",
+          loadSamples: "🎬 Carregar exemplos",
+          clearAll: "🗑️ Limpar tudo",
+          rankingTitle: "Ranking",
+          footerInfo: "Pronto para GitHub Pages e uso offline com fallback seguro",
+          modalAddHeading: "Nova entrada",
+          modalEditHeading: "Editar entrada",
+          labelTitle: "Título *",
+          phTitle: "Ex. Duna: Parte 2, Ruptura...",
+          labelType: "Tipo",
+          typeMovie: "Filme",
+          typeSeries: "Série",
+          labelDuration: "Duração",
+          phDuration: "Ex. 2h 28m, 48m/ep, 8 eps",
+          durationPresets: ["1h 45m", "2h 28m", "2h 46m", "48m/ep", "8 eps", "2 temporadas"],
+          labelWatchDate: "Data assistida",
+          labelPlatform: "Plataforma",
+          phPlatform: "Netflix, Prime Video, Max, Disney+, Apple TV+, Cinema...",
+          platformPresets: ["Netflix", "Prime Video", "Max", "Disney+", "Apple TV+", "Cinema"],
+          labelGenre: "Gênero",
+          phGenre: "Ex. Ficção Científica, Thriller, Drama...",
+          genrePresets: [
+            "Ação", "Drama", "Ficção Científica", "Thriller", "Comédia",
+            "Terror", "Animação", "Aventura", "Mistério", "Crime"
+          ],
+          criteriaNames: {
+            historia: "História",
+            escenografia: "Cenografia",
+            actores: "Atores",
+            extras: "Extras",
+            efectos: "Efeitos"
+          },
+          liveAvgLabel: "Média automática (5 categorias)",
+          breakdownHeading: "Detalhamento por categorias",
+          showDetails: "Ver detalhes",
+          hideDetails: "Ocultar detalhes",
+          labelPros: "Lo bueno / Prós",
+          phPros: "Destaques, direção, ritmo, cenas marcantes...",
+          labelCons: "Lo malo / Contras",
+          phCons: "Pontos fracos, ritmo irregular, o que melhorar...",
+          labelReview: "Reseña / Resenha",
+          phReview: "Sua avaliação geral e recomendação...",
+          cancel: "Cancelar",
+          saveEntry: "Salvar entrada",
+          confirm: "Confirmar",
+          edit: "✏️ Editar",
+          delete: "🗑️ Excluir",
+          emptyHeading: "Nenhuma entrada encontrada",
+          emptySub: "Adicione um título, ajuste os filtros ou carregue os exemplos.",
+          toastTitleMissing: "Digite um título antes de salvar.",
+          toastSaved: "Entrada salva no ranking.",
+          toastDeleted: "Entrada removida.",
+          toastJsonCopied: "JSON copiado para a área de transferência.",
+          toastJsonExported: "JSON exportado com sucesso.",
+          toastJsonImported: "Ranking importado com sucesso.",
+          toastJsonBad: "JSON inválido ou sem lista de entradas.",
+          toastPngExported: "Imagem PNG do ranking baixada.",
+          toastSamplesLoaded: "Exemplos carregados.",
+          toastCleared: "Ranking limpo.",
+          importHeading: "Importar JSON",
+          importPrompt: "Escolha um arquivo .json ou cole o JSON abaixo:",
+          chooseFile: "Escolher arquivo .json",
+          delHeading: "Excluir entrada",
+          delMsg: (t) => `Excluir "${t}" do ranking?`,
+          samplesHeading: "Carregar exemplos",
+          samplesMsg: "Substituir a lista atual pelos exemplos iniciais?",
+          clearHeading: "Limpar tudo",
+          clearMsg: "Apagar todas as entradas do ranking?",
+          samples: [
+            {
+              title: "Duna: Parte 2",
+              type: "movie",
+              genre: "Ficção Científica",
+              duration: "2h 46m",
+              platform: "Max",
+              watchDate: "2026-11-18",
+              scores: { historia: 8.5, escenografia: 9.5, actores: 9.0, extras: 9.0, efeitos: 9.5 },
+              pros: "Escala grandiosa, fotografia marcante e som envolvente.",
+              cons: "A reta final acelera em alguns arcos secundários.",
+              review: "Espetáculo cinematográfico com direção firme e envolvente."
+            },
+            {
+              title: "Ruptura (Severance)",
+              type: "series",
+              genre: "Thriller",
+              duration: "48m/ep",
+              platform: "Apple TV+",
+              watchDate: "2026-10-29",
+              scores: { historia: 9.5, escenografia: 9.5, actores: 9.0, extras: 8.5, efeitos: 8.0 },
+              pros: "Premissa intrigante, direção de arte precisa e tensão constante.",
+              cons: "Deixa grandes mistérios abertos entre temporadas.",
+              review: "Thriller psicológico envolvente e com identidade visual forte."
+            }
+          ]
+        }
+      };
+
+      /* =====================================================================
+         STATE & DOM ELEMENTS
+         ===================================================================== */
+      const state = {
+        lang: "es",
+        theme: "dark",
+        typeFilter: "all",
+        genreFilter: "__ALL__",
+        search: "",
+        sort: "score_desc",
+        entries: [],
+        collapsed: new Set()
+      };
+
+      const el = {
+        themeToggleBtn: document.getElementById("themeToggleBtn"),
+        themeIcon: document.getElementById("themeIcon"),
+        themeText: document.getElementById("themeText"),
+        newEntryBtn: document.getElementById("newEntryBtn"),
+        kpiTotal: document.getElementById("kpiTotal"),
+        kpiSplit: document.getElementById("kpiSplit"),
+        kpiMoviesVsSeries: document.getElementById("kpiMoviesVsSeries"),
+        kpiRatioLabel: document.getElementById("kpiRatioLabel"),
+        kpiAvg: document.getElementById("kpiAvg"),
+        kpiAvgStars: document.getElementById("kpiAvgStars"),
+        kpiTopScore: document.getElementById("kpiTopScore"),
+        kpiTopTitle: document.getElementById("kpiTopTitle"),
+        searchInput: document.getElementById("searchInput"),
+        genreFilter: document.getElementById("genreFilter"),
+        sortSelect: document.getElementById("sortSelect"),
+        exportJsonBtn: document.getElementById("exportJsonBtn"),
+        copyJsonBtn: document.getElementById("copyJsonBtn"),
+        importJsonBtn: document.getElementById("importJsonBtn"),
+        jsonFileInput: document.getElementById("jsonFileInput"),
+        exportPngBtn: document.getElementById("exportPngBtn"),
+        printPdfBtn: document.getElementById("printPdfBtn"),
+        loadSamplesBtn: document.getElementById("loadSamplesBtn"),
+        clearAllBtn: document.getElementById("clearAllBtn"),
+        rankingCount: document.getElementById("rankingCount"),
+        cardsList: document.getElementById("cardsList"),
+        entryModal: document.getElementById("entryModal"),
+        entryModalHeading: document.getElementById("entryModalHeading"),
+        closeEntryModal: document.getElementById("closeEntryModal"),
+        cancelEntryBtn: document.getElementById("cancelEntryBtn"),
+        entryForm: document.getElementById("entryForm"),
+        editIdInput: document.getElementById("editIdInput"),
+        titleInput: document.getElementById("titleInput"),
+        typeInput: document.getElementById("typeInput"),
+        durationInput: document.getElementById("durationInput"),
+        durationChips: document.getElementById("durationChips"),
+        watchDateInput: document.getElementById("watchDateInput"),
+        platformInput: document.getElementById("platformInput"),
+        platformChips: document.getElementById("platformChips"),
+        genreInput: document.getElementById("genreInput"),
+        genreSuggestions: document.getElementById("genreSuggestions"),
+        genreChips: document.getElementById("genreChips"),
+        criteriaList: document.getElementById("criteriaList"),
+        liveAvgValue: document.getElementById("liveAvgValue"),
+        liveAvgStars: document.getElementById("liveAvgStars"),
+        prosInput: document.getElementById("prosInput"),
+        consInput: document.getElementById("consInput"),
+        reviewInput: document.getElementById("reviewInput"),
+        confirmModal: document.getElementById("confirmModal"),
+        confirmModalHeading: document.getElementById("confirmModalHeading"),
+        confirmModalBody: document.getElementById("confirmModalBody"),
+        closeConfirmModal: document.getElementById("closeConfirmModal"),
+        confirmCancelBtn: document.getElementById("confirmCancelBtn"),
+        confirmOkBtn: document.getElementById("confirmOkBtn"),
+        toastMsg: document.getElementById("toastMsg")
+      };
+
+      let onConfirmCallback = null;
+      let toastTimeout = null;
+
+      /* =====================================================================
+         SCORE MATH, FORMATTING & HELPERS
+         ===================================================================== */
+      function msg(key) {
+        const pack = I18N[state.lang] || I18N.es;
+        return pack[key] !== undefined ? pack[key] : I18N.es[key];
+      }
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function clampStepHalf(raw) {
+        const n = Number(raw);
+        if (!Number.isFinite(n)) return 8.0;
+        const bounded = Math.min(10, Math.max(1, n));
+        return Math.round(bounded * 2) / 2;
+      }
+
+      function normalizeScores(rawScores) {
+        const src = rawScores && typeof rawScores === "object" ? rawScores : {};
+        const base = clampStepHalf(src.score ?? 8.0);
+        const result = {};
+        CRITERIA.forEach((k) => {
+          result[k] = src[k] !== undefined ? clampStepHalf(src[k]) : base;
+        });
+        return result;
+      }
+
+      function calcAverage(scores) {
+        const norm = normalizeScores(scores);
+        const total = CRITERIA.reduce((acc, k) => acc + norm[k], 0);
+        return Math.round((total / CRITERIA.length) * 10) / 10;
+      }
+
+      function fmt1(val) {
+        return Number(val || 0).toFixed(1);
+      }
+
+      function starsFrom10(score10) {
+        // 5 visual stars over a 10-point scale (2.0 pts per star)
+        const s = Math.min(10, Math.max(0, Number(score10) || 0));
+        let out = "";
+        for (let i = 0; i < 5; i++) {
+          const rem = s - i * 2;
+          if (rem >= 1.5) out += "★";
+          else if (rem >= 0.5) out += "⯪";
+          else out += "☆";
+        }
+        return out;
+      }
+
+      function todayIso() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function newId() {
+        return "fsl_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+      }
+
+      function toast(text) {
+        el.toastMsg.textContent = text;
+        el.toastMsg.classList.add("is-visible");
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          el.toastMsg.classList.remove("is-visible");
+        }, 2800);
+      }
+
+      function sanitizeEntry(raw, idx) {
+        if (!raw || typeof raw !== "object") return null;
+        const title = String(raw.title || "").trim();
+        if (!title) return null;
+        const scores = normalizeScores(raw.scores);
+        const dateStr = typeof raw.watchDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.watchDate)
+          ? raw.watchDate
+          : todayIso();
+
+        return {
+          id: typeof raw.id === "string" && raw.id.trim() ? raw.id.trim() : newId(),
+          title: title.slice(0, 140),
+          type: raw.type === "series" ? "series" : "movie",
+          genre: String(raw.genre || "").trim().slice(0, 60),
+          duration: String(raw.duration || "").trim().slice(0, 60),
+          platform: String(raw.platform || raw.platformYear || "").trim().slice(0, 80),
+          watchDate: dateStr,
+          scores,
+          average: calcAverage(scores),
+          pros: String(raw.pros || raw.good || "").trim().slice(0, 400),
+          cons: String(raw.cons || raw.bad || "").trim().slice(0, 400),
+          review: String(raw.review || raw.notes || "").trim().slice(0, 800),
+          createdAt: typeof raw.createdAt === "number" ? raw.createdAt : Date.now() - (idx || 0) * 1000
+        };
+      }
+
+      function makeSamples() {
+        const list = msg("samples") || I18N.es.samples;
+        return list.map((item, idx) => sanitizeEntry(item, idx)).filter(Boolean);
+      }
+
+      function saveEntries() {
+        writeStorage(STORAGE.ENTRIES, JSON.stringify(state.entries));
+      }
+
+      /* =====================================================================
+         THEME & LANGUAGE SYNC
+         ===================================================================== */
+      function applyTheme() {
+        const dark = state.theme === "dark";
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        el.themeIcon.textContent = dark ? "☀️" : "🌙";
+        el.themeText.textContent = dark ? msg("lightMode") : msg("darkMode");
+      }
+
+      function applyLang() {
+        document.documentElement.lang = state.lang;
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.lang === state.lang);
+        });
+
+        document.querySelectorAll("[data-i18n]").forEach((node) => {
+          const k = node.getAttribute("data-i18n");
+          const val = msg(k);
+          if (typeof val === "string") node.textContent = val;
+        });
+
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+          const k = node.getAttribute("data-i18n-placeholder");
+          const val = msg(k);
+          if (typeof val === "string") node.placeholder = val;
+        });
+
+        applyTheme();
+        buildCriteriaInputs();
+        renderChips();
+        renderAll();
+      }
+
+      /* =====================================================================
+         FIVE SUB-RATINGS EDITOR & LIVE AVERAGE
+         ===================================================================== */
+      function buildCriteriaInputs() {
+        const names = msg("criteriaNames") || I18N.es.criteriaNames;
+        el.criteriaList.innerHTML = CRITERIA.map((key) => {
+          const label = names[key] || key;
+          return `
+            <div class="criteria-row" data-key="${key}">
+              <div class="criteria-top">
+                <span class="criteria-title">${esc(label)}</span>
+                <div class="criteria-controls">
+                  <span class="criteria-stars" id="cStars_${key}">★★★★☆</span>
+                  <input
+                    type="number"
+                    min="1"
+                    max="10"
+                    step="0.5"
+                    value="8.0"
+                    class="criteria-num"
+                    id="cNum_${key}"
+                    aria-label="${esc(label)}"
+                  />
+                </div>
+              </div>
+              <input
+                type="range"
+                min="1"
+                max="10"
+                step="0.5"
+                value="8.0"
+                class="criteria-range"
+                id="cRange_${key}"
+                aria-label="${esc(label)} slider"
+              />
+            </div>
+          `;
+        }).join("");
+
+        CRITERIA.forEach((key) => {
+          const range = document.getElementById("cRange_" + key);
+          const num = document.getElementById("cNum_" + key);
+
+          range.addEventListener("input", () => {
+            const val = clampStepHalf(range.value);
+            num.value = fmt1(val);
+            document.getElementById("cStars_" + key).textContent = starsFrom10(val);
+            refreshLiveAverage();
+          });
+
+          num.addEventListener("input", () => {
+            const parsed = parseFloat(num.value);
+            if (!Number.isFinite(parsed)) return;
+            const val = clampStepHalf(parsed);
+            range.value = String(val);
+            document.getElementById("cStars_" + key).textContent = starsFrom10(val);
+            refreshLiveAverage();
+          });
+
+          num.addEventListener("change", () => {
+            const val = clampStepHalf(num.value);
+            num.value = fmt1(val);
+            range.value = String(val);
+            document.getElementById("cStars_" + key).textContent = starsFrom10(val);
+            refreshLiveAverage();
+          });
+        });
+      }
+
+      function setFormScores(scores) {
+        const norm = normalizeScores(scores);
+        CRITERIA.forEach((key) => {
+          const val = norm[key];
+          document.getElementById("cRange_" + key).value = String(val);
+          document.getElementById("cNum_" + key).value = fmt1(val);
+          document.getElementById("cStars_" + key).textContent = starsFrom10(val);
+        });
+        refreshLiveAverage();
+      }
+
+      function getFormScores() {
+        const scores = {};
+        CRITERIA.forEach((key) => {
+          const num = document.getElementById("cNum_" + key);
+          scores[key] = clampStepHalf(num ? num.value : 8.0);
+        });
+        return scores;
+      }
+
+      function refreshLiveAverage() {
+        const avg = calcAverage(getFormScores());
+        el.liveAvgValue.textContent = fmt1(avg);
+        el.liveAvgStars.textContent = starsFrom10(avg);
+      }
+
+      /* =====================================================================
+         GENRES, PLATFORMS & DURATION QUICK CHIPS
+         ===================================================================== */
+      function collectGenres() {
+        const map = new Map();
+        (msg("genrePresets") || []).forEach((g) => {
+          const s = String(g || "").trim();
+          if (s) map.set(s.toLowerCase(), s);
+        });
+        state.entries.forEach((e) => {
+          const s = String(e.genre || "").trim();
+          if (s) map.set(s.toLowerCase(), s);
+        });
+        return Array.from(map.values()).sort((a, b) => a.localeCompare(b, state.lang, { sensitivity: "base" }));
+      }
+
+      function renderGenreSelect() {
+        const genres = collectGenres();
+        const prev = state.genreFilter;
+        el.genreFilter.innerHTML = [
+          `<option value="__ALL__">${esc(msg("allGenres"))}</option>`,
+          ...genres.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`)
+        ].join("");
+
+        const match = Array.from(el.genreFilter.options).find(
+          (o) => o.value.toLowerCase() === String(prev).toLowerCase()
+        );
+        el.genreFilter.value = match ? match.value : "__ALL__";
+        state.genreFilter = el.genreFilter.value;
+
+        el.genreSuggestions.innerHTML = genres.map((g) => `<option value="${esc(g)}"></option>`).join("");
+      }
+
+      function syncChipHighlights() {
+        const gVal = el.genreInput.value.trim().toLowerCase();
+        el.genreChips.querySelectorAll(".chip-btn").forEach((c) => {
+          c.classList.toggle("is-active", Boolean(gVal) && c.dataset.v.toLowerCase() === gVal);
+        });
+
+        const dVal = el.durationInput.value.trim().toLowerCase();
+        el.durationChips.querySelectorAll(".chip-btn").forEach((c) => {
+          c.classList.toggle("is-active", Boolean(dVal) && c.dataset.v.toLowerCase() === dVal);
+        });
+
+        const pVal = el.platformInput.value.trim().toLowerCase();
+        el.platformChips.querySelectorAll(".chip-btn").forEach((c) => {
+          c.classList.toggle("is-active", Boolean(pVal) && c.dataset.v.toLowerCase() === pVal);
+        });
+      }
+
+      function bindChipGroup(container, inputEl) {
+        container.querySelectorAll(".chip-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const v = btn.dataset.v || "";
+            inputEl.value = inputEl.value.trim().toLowerCase() === v.toLowerCase() ? "" : v;
+            syncChipHighlights();
+            inputEl.focus();
+          });
+        });
+      }
+
+      function renderChips() {
+        el.genreChips.innerHTML = (msg("genrePresets") || [])
+          .map((g) => `<button type="button" class="chip-btn" data-v="${esc(g)}">${esc(g)}</button>`)
+          .join("");
+        bindChipGroup(el.genreChips, el.genreInput);
+
+        el.durationChips.innerHTML = (msg("durationPresets") || [])
+          .map((d) => `<button type="button" class="chip-btn" data-v="${esc(d)}">${esc(d)}</button>`)
+          .join("");
+        bindChipGroup(el.durationChips, el.durationInput);
+
+        el.platformChips.innerHTML = (msg("platformPresets") || [])
+          .map((p) => `<button type="button" class="chip-btn" data-v="${esc(p)}">${esc(p)}</button>`)
+          .join("");
+        bindChipGroup(el.platformChips, el.platformInput);
+
+        syncChipHighlights();
+      }
+
+      /* =====================================================================
+         RANKING ORDERING, KPIs & CARD RENDERING
+         ===================================================================== */
+      function getRankedMaster() {
+        return [...state.entries].sort((a, b) => {
+          const avgA = calcAverage(a.scores);
+          const avgB = calcAverage(b.scores);
+          if (avgB !== avgA) return avgB - avgA;
+          if (b.createdAt !== a.createdAt) return b.createdAt - a.createdAt;
+          return a.title.localeCompare(b.title, state.lang, { sensitivity: "base" });
+        });
+      }
+
+      function getFilteredEntries() {
+        const master = getRankedMaster();
+        const rankById = new Map();
+        master.forEach((item, idx) => rankById.set(item.id, idx + 1));
+
+        const q = state.search.trim().toLowerCase();
+        const g = state.genreFilter;
+
+        const list = master.filter((item) => {
+          if (state.typeFilter !== "all" && item.type !== state.typeFilter) return false;
+          if (g !== "__ALL__" && item.genre.toLowerCase() !== g.toLowerCase()) return false;
+          if (!q) return true;
+          const blob = [
+            item.title,
+            item.genre,
+            item.duration,
+            item.platform,
+            item.watchDate,
+            item.pros,
+            item.cons,
+            item.review
+          ].join(" ").toLowerCase();
+          return blob.includes(q);
+        }).map((item) => ({
+          ...item,
+          rank: rankById.get(item.id) || 1,
+          avg: calcAverage(item.scores)
+        }));
+
+        list.sort((a, b) => {
+          switch (state.sort) {
+            case "score_asc":
+              return a.avg - b.avg || a.rank - b.rank;
+            case "date_desc":
+              return (b.watchDate || "").localeCompare(a.watchDate || "") || (b.avg - a.avg);
+            case "date_asc":
+              return (a.watchDate || "").localeCompare(b.watchDate || "") || (b.avg - a.avg);
+            case "title_asc":
+              return a.title.localeCompare(b.title, state.lang, { sensitivity: "base" });
+            case "score_desc":
+            default:
+              return b.avg - a.avg || a.rank - b.rank;
+          }
+        });
+
+        return list;
+      }
+
+      function renderKpis() {
+        const total = state.entries.length;
+        const movies = state.entries.filter((e) => e.type === "movie").length;
+        const series = state.entries.filter((e) => e.type === "series").length;
+        const sumAvg = state.entries.reduce((acc, item) => acc + calcAverage(item.scores), 0);
+        const overall = total > 0 ? sumAvg / total : 0;
+
+        el.kpiTotal.textContent = String(total);
+        el.kpiSplit.textContent = `${movies} ${msg("moviesLabel")} · ${series} ${msg("seriesLabel")}`;
+        el.kpiMoviesVsSeries.textContent = `${movies} / ${series}`;
+        el.kpiRatioLabel.textContent = total > 0
+          ? `${Math.round((movies / total) * 100)}% ${msg("moviesLabel")} · ${Math.round((series / total) * 100)}% ${msg("seriesLabel")}`
+          : "—";
+
+        el.kpiAvg.textContent = fmt1(overall);
+        el.kpiAvgStars.textContent = total > 0 ? starsFrom10(overall) : "☆☆☆☆☆";
+
+        const master = getRankedMaster();
+        if (master.length > 0) {
+          const top = master[0];
+          el.kpiTopScore.textContent = fmt1(calcAverage(top.scores));
+          el.kpiTopTitle.textContent = top.title;
+        } else {
+          el.kpiTopScore.textContent = "0.0";
+          el.kpiTopTitle.textContent = "—";
+        }
+      }
+
+      function renderCards() {
+        const items = getFilteredEntries();
+        el.rankingCount.textContent = `${items.length} / ${state.entries.length}`;
+
+        if (items.length === 0) {
+          el.cardsList.innerHTML = `
+            <div class="empty-box">
+              <div style="font-size:2rem;">🎬</div>
+              <h3 style="margin:8px 0 6px;">${esc(msg("emptyHeading"))}</h3>
+              <p style="margin:0; color:var(--text-secondary);">${esc(msg("emptySub"))}</p>
+            </div>
+          `;
+          return;
+        }
+
+        const cNames = msg("criteriaNames") || I18N.es.criteriaNames;
+
+        el.cardsList.innerHTML = items.map((item) => {
+          const rankClass = item.rank === 1 ? "rank-1" : item.rank === 2 ? "rank-2" : item.rank === 3 ? "rank-3" : "";
+          const badgeClass = item.rank === 1 ? "gold" : item.rank === 2 ? "silver" : item.rank === 3 ? "bronze" : "";
+          const podiumIcon = item.rank === 1 ? "🥇 " : item.rank === 2 ? "🥈 " : item.rank === 3 ? "🥉 " : "";
+          const typeText = item.type === "movie" ? msg("typeMovie") : msg("typeSeries");
+          const typePill = item.type === "movie" ? "pill-movie" : "pill-series";
+          const isHidden = state.collapsed.has(item.id);
+
+          const subHtml = CRITERIA.map((k) => {
+            const val = clampStepHalf(item.scores[k]);
+            const pct = Math.min(100, Math.max(0, (val / 10) * 100));
+            return `
+              <div class="sub-item">
+                <div class="sub-top">
+                  <span>${esc(cNames[k] || k)}</span>
+                  <span class="sub-val">${fmt1(val)}</span>
+                </div>
+                <div class="sub-bar-track">
+                  <div class="sub-bar-fill" style="width:${pct}%;"></div>
+                </div>
+                <div class="sub-stars">${starsFrom10(val)}</div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <article class="movie-card ${rankClass}" data-id="${esc(item.id)}">
+              <div class="card-top">
+                <div class="card-identity">
+                  <div class="podium-badge ${badgeClass}">#${item.rank}</div>
+                  <div>
+                    <h3 class="card-title">${podiumIcon}${esc(item.title)}</h3>
+                    <div class="meta-pills">
+                      <span class="pill ${typePill}">${esc(typeText)}</span>
+                      ${item.genre ? `<span class="pill pill-genre">🎭 ${esc(item.genre)}</span>` : ""}
+                      ${item.duration ? `<span class="pill pill-meta">⏱️ ${esc(item.duration)}</span>` : ""}
+                      ${item.platform ? `<span class="pill pill-meta">📺 ${esc(item.platform)}</span>` : ""}
+                      ${item.watchDate ? `<span class="pill pill-meta">📅 ${esc(item.watchDate)}</span>` : ""}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="score-callout">
+                  <div>
+                    <span class="score-num">${fmt1(item.avg)}</span>
+                    <span class="score-denom">/10</span>
+                  </div>
+                  <div class="stars-row" aria-label="${fmt1(item.avg)} / 10">${starsFrom10(item.avg)}</div>
+                </div>
+              </div>
+
+              <div class="breakdown-box">
+                <div class="breakdown-header">
+                  <span>${esc(msg("breakdownHeading"))}</span>
+                  <button type="button" class="breakdown-toggle" data-toggle="${esc(item.id)}">
+                    ${esc(isHidden ? msg("showDetails") : msg("hideDetails"))}
+                  </button>
+                </div>
+                ${isHidden ? "" : `<div class="sub-grid">${subHtml}</div>`}
+              </div>
+
+              ${(item.pros || item.cons || item.review) ? `
+                <div class="notes-layout">
+                  ${item.pros ? `
+                    <div class="note-card pros">
+                      <div class="note-label">👍 ${esc(msg("labelPros"))}</div>
+                      <p class="note-text">${esc(item.pros)}</p>
+                    </div>
+                  ` : ""}
+                  ${item.cons ? `
+                    <div class="note-card cons">
+                      <div class="note-label">👎 ${esc(msg("labelCons"))}</div>
+                      <p class="note-text">${esc(item.cons)}</p>
+                    </div>
+                  ` : ""}
+                  ${item.review ? `
+                    <div class="note-card review span-all">
+                      <div class="note-label">📝 ${esc(msg("labelReview"))}</div>
+                      <p class="note-text">${esc(item.review)}</p>
+                    </div>
+                  ` : ""}
+                </div>
+              ` : ""}
+
+              <div class="card-actions">
+                <button type="button" class="item-btn" data-edit="${esc(item.id)}">${esc(msg("edit"))}</button>
+                <button type="button" class="item-btn del" data-del="${esc(item.id)}">${esc(msg("delete"))}</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        el.cardsList.querySelectorAll("[data-toggle]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-toggle");
+            if (state.collapsed.has(id)) state.collapsed.delete(id);
+            else state.collapsed.add(id);
+            renderCards();
+          });
+        });
+
+        el.cardsList.querySelectorAll("[data-edit]").forEach((btn) => {
+          btn.addEventListener("click", () => openEntryModal(btn.getAttribute("data-edit")));
+        });
+
+        el.cardsList.querySelectorAll("[data-del]").forEach((btn) => {
+          btn.addEventListener("click", () => askDeleteEntry(btn.getAttribute("data-del")));
+        });
+      }
+
+      function renderAll() {
+        renderGenreSelect();
+        renderKpis();
+        renderCards();
+      }
+
+      /* =====================================================================
+         ENTRY MODAL & CONFIRMATION MODAL
+         ===================================================================== */
+      function openEntryModal(editId) {
+        if (editId) {
+          const item = state.entries.find((e) => e.id === editId);
+          if (!item) return;
+          el.entryModalHeading.textContent = msg("modalEditHeading");
+          el.editIdInput.value = item.id;
+          el.titleInput.value = item.title;
+          el.typeInput.value = item.type;
+          el.durationInput.value = item.duration;
+          el.watchDateInput.value = item.watchDate || todayIso();
+          el.platformInput.value = item.platform;
+          el.genreInput.value = item.genre;
+          setFormScores(item.scores);
+          el.prosInput.value = item.pros;
+          el.consInput.value = item.cons;
+          el.reviewInput.value = item.review;
+        } else {
+          el.entryModalHeading.textContent = msg("modalAddHeading");
+          el.editIdInput.value = "";
+          el.titleInput.value = "";
+          el.typeInput.value = "movie";
+          el.durationInput.value = "";
+          el.watchDateInput.value = todayIso();
+          el.platformInput.value = "";
+          el.genreInput.value = "";
+          setFormScores({ historia: 8.0, escenografia: 8.0, actores: 8.0, extras: 8.0, efectos: 8.0 });
+          el.prosInput.value = "";
+          el.consInput.value = "";
+          el.reviewInput.value = "";
+        }
+        syncChipHighlights();
+        el.entryModal.classList.add("is-open");
+        setTimeout(() => el.titleInput.focus(), 20);
+      }
+
+      function closeEntryModal() {
+        el.entryModal.classList.remove("is-open");
+      }
+
+      function onFormSubmit(ev) {
+        ev.preventDefault();
+        const title = el.titleInput.value.trim();
+        if (!title) {
+          toast(msg("toastTitleMissing"));
+          el.titleInput.focus();
+          return;
+        }
+
+        const scores = getFormScores();
+        const avg = calcAverage(scores);
+        const id = el.editIdInput.value;
+
+        if (id) {
+          const idx = state.entries.findIndex((e) => e.id === id);
+          if (idx !== -1) {
+            state.entries[idx] = {
+              ...state.entries[idx],
+              title: title.slice(0, 140),
+              type: el.typeInput.value === "series" ? "series" : "movie",
+              duration: el.durationInput.value.trim().slice(0, 60),
+              watchDate: el.watchDateInput.value || todayIso(),
+              platform: el.platformInput.value.trim().slice(0, 80),
+              genre: el.genreInput.value.trim().slice(0, 60),
+              scores,
+              average: avg,
+              pros: el.prosInput.value.trim().slice(0, 400),
+              cons: el.consInput.value.trim().slice(0, 400),
+              review: el.reviewInput.value.trim().slice(0, 800)
+            };
+          }
+        } else {
+          state.entries.unshift({
+            id: newId(),
+            title: title.slice(0, 140),
+            type: el.typeInput.value === "series" ? "series" : "movie",
+            duration: el.durationInput.value.trim().slice(0, 60),
+            watchDate: el.watchDateInput.value || todayIso(),
+            platform: el.platformInput.value.trim().slice(0, 80),
+            genre: el.genreInput.value.trim().slice(0, 60),
+            scores,
+            average: avg,
+            pros: el.prosInput.value.trim().slice(0, 400),
+            cons: el.consInput.value.trim().slice(0, 400),
+            review: el.reviewInput.value.trim().slice(0, 800),
+            createdAt: Date.now()
+          });
+        }
+
+        saveEntries();
+        closeEntryModal();
+        renderAll();
+        toast(msg("toastSaved"));
+      }
+
+      function openConfirm(heading, bodyHtml, callback, okLabel) {
+        el.confirmModalHeading.textContent = heading;
+        el.confirmModalBody.innerHTML = bodyHtml;
+        el.confirmOkBtn.textContent = okLabel || msg("confirm");
+        onConfirmCallback = callback;
+        el.confirmModal.classList.add("is-open");
+      }
+
+      function closeConfirm() {
+        el.confirmModal.classList.remove("is-open");
+        onConfirmCallback = null;
+      }
+
+      function askDeleteEntry(id) {
+        const target = state.entries.find((e) => e.id === id);
+        if (!target) return;
+        const fn = msg("delMsg") || I18N.es.delMsg;
+        openConfirm(
+          msg("delHeading"),
+          `<p style="margin:0;">${esc(fn(target.title))}</p>`,
+          () => {
+            state.entries = state.entries.filter((e) => e.id !== id);
+            state.collapsed.delete(id);
+            saveEntries();
+            renderAll();
+            toast(msg("toastDeleted"));
+          },
+          msg("delete")
+        );
+      }
+
+      /* =====================================================================
+         JSON EXPORT / COPY / IMPORT & CANVAS PNG EXPORT
+         ===================================================================== */
+      function serializeExport() {
+        return JSON.stringify({
+          app: "FSL Cinema",
+          author: "Fran SaLou",
+          version: APP_VERSION,
+          exportedAt: new Date().toISOString(),
+          entries: state.entries
+        }, null, 2);
+      }
+
+      function exportJson() {
+        const blob = new Blob([serializeExport()], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "fsl-cinema-v1.5.0.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        toast(msg("toastJsonExported"));
+      }
+
+      function copyJson() {
+        const payload = serializeExport();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(payload).then(
+            () => toast(msg("toastJsonCopied")),
+            () => execCopyFallback(payload)
+          );
+        } else {
+          execCopyFallback(payload);
+        }
+      }
+
+      function execCopyFallback(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          toast(msg("toastJsonCopied"));
+        } catch (_err) {
+          toast(msg("toastJsonBad"));
+        }
+        document.body.removeChild(ta);
+      }
+
+      function parseImportText(rawText) {
+        try {
+          const parsed = JSON.parse(rawText);
+          const list = Array.isArray(parsed)
+            ? parsed
+            : (parsed && Array.isArray(parsed.entries) ? parsed.entries : null);
+          if (!list) {
+            toast(msg("toastJsonBad"));
+            return false;
+          }
+          const clean = list.map((item, i) => sanitizeEntry(item, i)).filter(Boolean);
+          if (clean.length === 0 && list.length > 0) {
+            toast(msg("toastJsonBad"));
+            return false;
+          }
+          state.entries = clean;
+          state.collapsed.clear();
+          saveEntries();
+          renderAll();
+          toast(msg("toastJsonImported"));
+          return true;
+        } catch (_err) {
+          toast(msg("toastJsonBad"));
+          return false;
+        }
+      }
+
+      function openImportDialog() {
+        openConfirm(
+          msg("importHeading"),
+          `
+            <p style="margin:0 0 10px; color:var(--text-secondary); font-size:0.9rem;">${esc(msg("importPrompt"))}</p>
+            <button type="button" class="tool-btn" id="pickJsonBtn" style="margin-bottom:10px;">📁 ${esc(msg("chooseFile"))}</button>
+            <textarea id="importArea" class="field-textarea" style="min-height:140px; font-family:var(--font-mono); font-size:0.78rem;" placeholder='{"entries": [...]}'></textarea>
+          `,
+          () => {
+            const ta = document.getElementById("importArea");
+            if (!ta || !ta.value.trim()) {
+              toast(msg("toastJsonBad"));
+              return false;
+            }
+            return parseImportText(ta.value.trim());
+          },
+          msg("importJson")
+        );
+
+        setTimeout(() => {
+          const b = document.getElementById("pickJsonBtn");
+          if (b) b.addEventListener("click", () => el.jsonFileInput.click());
+        }, 10);
+      }
+
+      function exportPng() {
+        const ranked = getRankedMaster().slice(0, 6);
+        const cNames = msg("criteriaNames") || I18N.es.criteriaNames;
+        const width = 1000;
+        const cardH = 112;
+        const height = 185 + Math.max(1, ranked.length) * cardH + 60;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        const gradBg = ctx.createLinearGradient(0, 0, 0, height);
+        gradBg.addColorStop(0, "#190c14");
+        gradBg.addColorStop(1, "#09090d");
+        ctx.fillStyle = gradBg;
+        ctx.fillRect(0, 0, width, height);
+
+        const barGrad = ctx.createLinearGradient(0, 0, width, 0);
+        barGrad.addColorStop(0, "#e11d48");
+        barGrad.addColorStop(0.5, "#fbbf24");
+        barGrad.addColorStop(1, "#e11d48");
+        ctx.fillStyle = barGrad;
+        ctx.fillRect(0, 0, width, 8);
+
+        // Cinema F badge
+        ctx.fillStyle = "#e11d48";
+        ctx.beginPath();
+        ctx.roundRect(42, 32, 56, 56, 14);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 32px sans-serif";
+        ctx.fillText("F", 60, 71);
+
+        ctx.fillStyle = "#f8f5ef";
+        ctx.font = "900 32px sans-serif";
+        ctx.fillText("FSL Cinema · by Fran SaLou", 114, 65);
+
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "700 15px monospace";
+        ctx.fillText(`${APP_VERSION}  •  ${msg("rankingTitle")}`, 114, 90);
+
+        const total = state.entries.length;
+        const avgAll = total > 0
+          ? fmt1(state.entries.reduce((s, e) => s + calcAverage(e.scores), 0) / total)
+          : "0.0";
+        ctx.fillStyle = "#c5bdb0";
+        ctx.font = "600 16px sans-serif";
+        ctx.fillText(`${msg("kpiTotal")}: ${total}   |   ${msg("kpiAvg")}: ${avgAll} / 10.0`, 42, 134);
+
+        ranked.forEach((item, idx) => {
+          const y = 158 + idx * cardH;
+          ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
+          ctx.beginPath();
+          ctx.roundRect(42, y, width - 84, cardH - 12, 14);
+          ctx.fill();
+
+          ctx.fillStyle = idx === 0 ? "#fbbf24" : idx === 1 ? "#e2e8f0" : idx === 2 ? "#f59e0b" : "#c5bdb0";
+          ctx.font = "900 20px monospace";
+          ctx.fillText(`#${idx + 1}`, 62, y + 36);
+
+          ctx.fillStyle = "#f8f5ef";
+          ctx.font = "800 20px sans-serif";
+          const titleStr = item.title.length > 38 ? item.title.slice(0, 37) + "…" : item.title;
+          ctx.fillText(titleStr, 122, y + 34);
+
+          const metaStr = [
+            item.type === "movie" ? msg("typeMovie") : msg("typeSeries"),
+            item.genre,
+            item.duration,
+            item.platform
+          ].filter(Boolean).join("  •  ");
+          ctx.fillStyle = "#a3988b";
+          ctx.font = "500 13px sans-serif";
+          ctx.fillText(metaStr, 122, y + 56);
+
+          const subSummary = CRITERIA.map((k) => `${cNames[k]} ${fmt1(item.scores[k])}`).join(" · ");
+          ctx.fillStyle = "#d6cec2";
+          ctx.font = "600 12.5px monospace";
+          ctx.fillText(subSummary, 122, y + 80);
+
+          ctx.fillStyle = "#fbbf24";
+          ctx.font = "900 26px monospace";
+          ctx.textAlign = "right";
+          ctx.fillText(fmt1(calcAverage(item.scores)), width - 64, y + 44);
+          ctx.textAlign = "left";
+        });
+
+        ctx.fillStyle = "#8b8277";
+        ctx.font = "600 13px sans-serif";
+        ctx.fillText("FSL Cinema · by Fran SaLou", 42, height - 22);
+
+        const dataUrl = canvas.toDataURL("image/png");
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = "fsl-cinema-ranking-v1.5.0.png";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        toast(msg("toastPngExported"));
+      }
+
+      /* =====================================================================
+         EVENT BINDING & BOOTSTRAP
+         ===================================================================== */
+      function bindEvents() {
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.lang = btn.dataset.lang || "es";
+            writeStorage(STORAGE.LANG, state.lang);
+            applyLang();
+          });
+        });
+
+        el.themeToggleBtn.addEventListener("click", () => {
+          state.theme = state.theme === "dark" ? "light" : "dark";
+          writeStorage(STORAGE.THEME, state.theme);
+          applyTheme();
+        });
+
+        el.newEntryBtn.addEventListener("click", () => openEntryModal(null));
+        el.closeEntryModal.addEventListener("click", closeEntryModal);
+        el.cancelEntryBtn.addEventListener("click", closeEntryModal);
+        el.entryForm.addEventListener("submit", onFormSubmit);
+
+        el.entryModal.addEventListener("click", (ev) => {
+          if (ev.target === el.entryModal) closeEntryModal();
+        });
+
+        el.genreInput.addEventListener("input", syncChipHighlights);
+        el.durationInput.addEventListener("input", syncChipHighlights);
+        el.platformInput.addEventListener("input", syncChipHighlights);
+
+        document.querySelectorAll("[data-type]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.typeFilter = btn.getAttribute("data-type") || "all";
+            document.querySelectorAll("[data-type]").forEach((b) => {
+              b.classList.toggle("is-active", b === btn);
+            });
+            renderCards();
+          });
+        });
+
+        el.searchInput.addEventListener("input", (ev) => {
+          state.search = ev.target.value || "";
+          renderCards();
+        });
+
+        el.genreFilter.addEventListener("change", (ev) => {
+          state.genreFilter = ev.target.value || "__ALL__";
+          renderCards();
+        });
+
+        el.sortSelect.addEventListener("change", (ev) => {
+          state.sort = ev.target.value || "score_desc";
+          renderCards();
+        });
+
+        el.exportJsonBtn.addEventListener("click", exportJson);
+        el.copyJsonBtn.addEventListener("click", copyJson);
+        el.importJsonBtn.addEventListener("click", openImportDialog);
+
+        el.jsonFileInput.addEventListener("change", (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (parseImportText(String(reader.result || ""))) closeConfirm();
+          };
+          reader.readAsText(file);
+          ev.target.value = "";
+        });
+
+        el.exportPngBtn.addEventListener("click", exportPng);
+        el.printPdfBtn.addEventListener("click", () => window.print());
+
+        el.loadSamplesBtn.addEventListener("click", () => {
+          openConfirm(
+            msg("samplesHeading"),
+            `<p style="margin:0;">${esc(msg("samplesMsg"))}</p>`,
+            () => {
+              state.entries = makeSamples();
+              state.collapsed.clear();
+              saveEntries();
+              renderAll();
+              toast(msg("toastSamplesLoaded"));
+            },
+            msg("loadSamples")
+          );
+        });
+
+        el.clearAllBtn.addEventListener("click", () => {
+          openConfirm(
+            msg("clearHeading"),
+            `<p style="margin:0;">${esc(msg("clearMsg"))}</p>`,
+            () => {
+              state.entries = [];
+              state.collapsed.clear();
+              saveEntries();
+              renderAll();
+              toast(msg("toastCleared"));
+            },
+            msg("clearAll")
+          );
+        });
+
+        el.closeConfirmModal.addEventListener("click", closeConfirm);
+        el.confirmCancelBtn.addEventListener("click", closeConfirm);
+        el.confirmModal.addEventListener("click", (ev) => {
+          if (ev.target === el.confirmModal) closeConfirm();
+        });
+
+        el.confirmOkBtn.addEventListener("click", () => {
+          if (typeof onConfirmCallback === "function") {
+            const shouldClose = onConfirmCallback();
+            if (shouldClose !== false) closeConfirm();
+          } else {
+            closeConfirm();
+          }
+        });
+
+        document.addEventListener("keydown", (ev) => {
+          if (ev.key === "Escape") {
+            if (el.confirmModal.classList.contains("is-open")) closeConfirm();
+            else if (el.entryModal.classList.contains("is-open")) closeEntryModal();
+          }
+        });
+      }
+
+      function init() {
+        const savedLang = readStorage(STORAGE.LANG);
+        if (savedLang && I18N[savedLang]) state.lang = savedLang;
+
+        const savedTheme = readStorage(STORAGE.THEME);
+        if (savedTheme === "dark" || savedTheme === "light") state.theme = savedTheme;
+
+        const rawEntries = readStorage(STORAGE.ENTRIES);
+        if (rawEntries !== null) {
+          try {
+            const parsed = JSON.parse(rawEntries);
+            const arr = Array.isArray(parsed)
+              ? parsed
+              : (parsed && Array.isArray(parsed.entries) ? parsed.entries : []);
+            state.entries = arr.map((item, i) => sanitizeEntry(item, i)).filter(Boolean);
+          } catch (_err) {
+            state.entries = makeSamples();
+            saveEntries();
+          }
+        } else {
+          state.entries = makeSamples();
+          saveEntries();
+        }
+
+        buildCriteriaInputs();
+        bindEvents();
+        applyLang();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
