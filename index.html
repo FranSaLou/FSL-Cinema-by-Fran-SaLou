@@ -2,9 +2,13 @@
 <html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#09090d" />
-  <title>FSL Cinema · by Fran SaLou — v1.5.0</title>
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FSL Cinema" />
+  <title>FSL Cinema · by Fran SaLou — v1.5.1</title>
   <style>
     /* =======================================================================
        1. DESIGN TOKENS — DARK CINEMA & LIGHT THEATER THEMES
@@ -318,6 +322,16 @@
       background: var(--bg-hover);
       border-color: var(--border-accent);
       transform: translateY(-1px);
+    }
+
+    .ghost-btn.install-ready {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: var(--amber-bright);
+    }
+
+    :root[data-theme="light"] .ghost-btn.install-ready {
+      color: #92400e;
     }
 
     .cta-btn {
@@ -1202,7 +1216,7 @@
             <div class="brand-title-line">
               <h1 class="brand-title" data-i18n="appTitle">FSL Cinema</h1>
               <span class="brand-byline" data-i18n="byline">by Fran SaLou</span>
-              <span class="version-pill">v1.5.0</span>
+              <span class="version-pill">v1.5.1</span>
             </div>
             <p class="brand-subtitle" data-i18n="subtitle">Ranking personal de películas y series con promedio por categorías</p>
           </div>
@@ -1214,6 +1228,11 @@
             <button type="button" class="lang-btn" data-lang="en">EN</button>
             <button type="button" class="lang-btn" data-lang="pt">PT</button>
           </div>
+
+          <button type="button" class="ghost-btn" id="installAppBtn">
+            <span>📲</span>
+            <span data-i18n="installApp">Instalar</span>
+          </button>
 
           <button type="button" class="ghost-btn" id="themeToggleBtn">
             <span id="themeIcon">☀️</span>
@@ -1316,7 +1335,7 @@
     <footer class="site-footer no-print">
       <span>FSL Cinema · by Fran SaLou</span>
       <span>•</span>
-      <span class="version-pill">v1.5.0</span>
+      <span class="version-pill">v1.5.1</span>
       <span>•</span>
       <span data-i18n="footerInfo">Listo para GitHub Pages y uso offline con respaldo automático</span>
     </footer>
@@ -1530,7 +1549,7 @@
       /* =====================================================================
          CONSTANTS, CRITERIA & I18N DICTIONARIES (ES / EN / PT)
          ===================================================================== */
-      const APP_VERSION = "v1.5.0";
+      const APP_VERSION = "v1.5.1";
       const STORAGE = {
         ENTRIES: "fsl_cinema_entries_v150",
         LANG: "fsl_cinema_lang_v150",
@@ -1544,6 +1563,10 @@
           appTitle: "FSL Cinema",
           byline: "by Fran SaLou",
           subtitle: "Ranking personal de películas y series con promedio por categorías",
+          installApp: "Instalar",
+          installedToast: "FSL Cinema instalado en el dispositivo.",
+          installGuideHeading: "Instalar FSL Cinema",
+          installGuideBody: "Abrí el menú del navegador (⋮ o compartir) y tocá <b>«Instalar aplicación»</b> o <b>«Agregar a la pantalla principal»</b>.",
           lightMode: "Claro",
           darkMode: "Oscuro",
           newEntry: "Nueva entrada",
@@ -1690,6 +1713,10 @@
           appTitle: "FSL Cinema",
           byline: "by Fran SaLou",
           subtitle: "Personal movie & series ranking with category averages",
+          installApp: "Install",
+          installedToast: "FSL Cinema installed on your device.",
+          installGuideHeading: "Install FSL Cinema",
+          installGuideBody: "Open your browser menu (⋮ or Share) and tap <b>“Install app”</b> or <b>“Add to Home Screen”</b>.",
           lightMode: "Light",
           darkMode: "Dark",
           newEntry: "New Entry",
@@ -1836,6 +1863,10 @@
           appTitle: "FSL Cinema",
           byline: "by Fran SaLou",
           subtitle: "Ranking pessoal de filmes e séries com média por categorias",
+          installApp: "Instalar",
+          installedToast: "FSL Cinema instalado no dispositivo.",
+          installGuideHeading: "Instalar FSL Cinema",
+          installGuideBody: "Abra o menu do navegador (⋮ ou Compartilhar) e toque em <b>“Instalar aplicativo”</b> ou <b>“Adicionar à tela inicial”</b>.",
           lightMode: "Claro",
           darkMode: "Escuro",
           newEntry: "Nova entrada",
@@ -1967,10 +1998,12 @@
         search: "",
         sort: "score_desc",
         entries: [],
-        collapsed: new Set()
+        collapsed: new Set(),
+        deferredInstallPrompt: null
       };
 
       const el = {
+        installAppBtn: document.getElementById("installAppBtn"),
         themeToggleBtn: document.getElementById("themeToggleBtn"),
         themeIcon: document.getElementById("themeIcon"),
         themeText: document.getElementById("themeText"),
@@ -2031,6 +2064,161 @@
       let toastTimeout = null;
 
       /* =====================================================================
+         PWA MANIFEST, ICONS & SERVICE WORKER (SINGLE-FILE INSTALLABLE)
+         ===================================================================== */
+      function generateAppIconPng(size) {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return "";
+
+        const pad = Math.round(size * 0.06);
+        const rad = Math.round(size * 0.22);
+
+        ctx.fillStyle = "#e11d48";
+        ctx.beginPath();
+        ctx.roundRect(pad, pad, size - pad * 2, size - pad * 2, rad);
+        ctx.fill();
+
+        const innerPad = Math.round(size * 0.13);
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.85)";
+        ctx.lineWidth = Math.max(2, Math.round(size * 0.03));
+        ctx.beginPath();
+        ctx.roundRect(innerPad, innerPad, size - innerPad * 2, size - innerPad * 2, Math.max(8, rad - 4));
+        ctx.stroke();
+
+        ctx.fillStyle = "#fbbf24";
+        [0.24, 0.5, 0.76].forEach((pos) => {
+          ctx.beginPath();
+          ctx.arc(size * 0.20, size * pos, Math.max(2, size * 0.03), 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 ${Math.round(size * 0.46)}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("F", size * 0.56, size * 0.53);
+
+        return canvas.toDataURL("image/png");
+      }
+
+      function setupPwa() {
+        const icon192 = generateAppIconPng(192);
+        const icon512 = generateAppIconPng(512);
+
+        if (icon192) {
+          const appleLink = document.createElement("link");
+          appleLink.rel = "apple-touch-icon";
+          appleLink.href = icon192;
+          document.head.appendChild(appleLink);
+        }
+
+        const icons = [];
+        if (icon192) icons.push({ src: icon192, sizes: "192x192", type: "image/png" });
+        if (icon512) icons.push({ src: icon512, sizes: "512x512", type: "image/png" });
+
+        const manifest = {
+          name: "FSL Cinema · by Fran SaLou",
+          short_name: "FSL Cinema",
+          description: "Ranking personal de películas y series con promedio por categorías",
+          start_url: "./",
+          scope: "./",
+          display: "standalone",
+          orientation: "portrait-primary",
+          background_color: "#09090d",
+          theme_color: "#09090d",
+          icons
+        };
+
+        try {
+          const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+          const manifestUrl = URL.createObjectURL(blob);
+          const link = document.createElement("link");
+          link.rel = "manifest";
+          link.href = manifestUrl;
+          document.head.appendChild(link);
+        } catch (_err) {
+          // Ignore if blob manifest is blocked
+        }
+
+        const isStandalone =
+          window.matchMedia("(display-mode: standalone)").matches ||
+          window.navigator.standalone === true;
+        if (isStandalone && el.installAppBtn) {
+          el.installAppBtn.style.display = "none";
+        }
+
+        window.addEventListener("beforeinstallprompt", (ev) => {
+          ev.preventDefault();
+          state.deferredInstallPrompt = ev;
+          if (el.installAppBtn) {
+            el.installAppBtn.classList.add("install-ready");
+            el.installAppBtn.style.display = "inline-flex";
+          }
+        });
+
+        window.addEventListener("appinstalled", () => {
+          state.deferredInstallPrompt = null;
+          if (el.installAppBtn) el.installAppBtn.style.display = "none";
+          toast(msg("installedToast"));
+        });
+
+        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+          const swCode = `
+            const CACHE = "fsl-cinema-cache-v151";
+            self.addEventListener("install", (e) => {
+              e.waitUntil(
+                caches.open(CACHE).then((cache) => cache.addAll(["./"]).catch(() => {})).then(() => self.skipWaiting())
+              );
+            });
+            self.addEventListener("activate", (e) => {
+              e.waitUntil(
+                caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+              );
+            });
+            self.addEventListener("fetch", (e) => {
+              if (e.request.method !== "GET") return;
+              e.respondWith(
+                fetch(e.request)
+                  .then((res) => {
+                    const copy = res.clone();
+                    caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+                    return res;
+                  })
+                  .catch(() => caches.match(e.request).then((cached) => cached || caches.match("./")))
+              );
+            });
+          `;
+          try {
+            const swBlob = new Blob([swCode], { type: "application/javascript" });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(() => {});
+          } catch (_err) {
+            // Ignore SW registration error
+          }
+        }
+      }
+
+      async function triggerInstall() {
+        if (state.deferredInstallPrompt) {
+          const promptEv = state.deferredInstallPrompt;
+          state.deferredInstallPrompt = null;
+          promptEv.prompt();
+          await promptEv.userChoice.catch(() => {});
+          el.installAppBtn.classList.remove("install-ready");
+          return;
+        }
+        openConfirm(
+          msg("installGuideHeading"),
+          `<p style="margin:0; color:var(--text-secondary); font-size:0.92rem;">${msg("installGuideBody")}</p>`,
+          null,
+          msg("confirm")
+        );
+      }
+
+      /* =====================================================================
          SCORE MATH, FORMATTING & HELPERS
          ===================================================================== */
       function msg(key) {
@@ -2075,7 +2263,6 @@
       }
 
       function starsFrom10(score10) {
-        // 5 visual stars over a 10-point scale (2.0 pts per star)
         const s = Math.min(10, Math.max(0, Number(score10) || 0));
         let out = "";
         for (let i = 0; i < 5; i++) {
@@ -2720,7 +2907,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "fsl-cinema-v1.5.0.json";
+        a.download = "fsl-cinema-v1.5.1.json";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -2834,7 +3021,6 @@
         ctx.fillStyle = barGrad;
         ctx.fillRect(0, 0, width, 8);
 
-        // Cinema F badge
         ctx.fillStyle = "#e11d48";
         ctx.beginPath();
         ctx.roundRect(42, 32, 56, 56, 14);
@@ -2904,7 +3090,7 @@
         const dataUrl = canvas.toDataURL("image/png");
         const a = document.createElement("a");
         a.href = dataUrl;
-        a.download = "fsl-cinema-ranking-v1.5.0.png";
+        a.download = "fsl-cinema-ranking-v1.5.1.png";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -2922,6 +3108,8 @@
             applyLang();
           });
         });
+
+        el.installAppBtn.addEventListener("click", triggerInstall);
 
         el.themeToggleBtn.addEventListener("click", () => {
           state.theme = state.theme === "dark" ? "light" : "dark";
@@ -3062,6 +3250,7 @@
           saveEntries();
         }
 
+        setupPwa();
         buildCriteriaInputs();
         bindEvents();
         applyLang();
