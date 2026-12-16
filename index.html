@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FSL Cinema" />
-  <title>FSL Cinema · by Fran SaLou — v1.5.1</title>
+  <title>FSL Cinema · by Fran SaLou — v1.6.0</title>
   <style>
     /* =======================================================================
        1. DESIGN TOKENS — DARK CINEMA & LIGHT THEATER THEMES
@@ -23,10 +23,6 @@
       --amber: #f59e0b;
       --amber-bright: #fbbf24;
       --amber-soft: rgba(245, 158, 11, 0.14);
-
-      --podium-gold: #fbbf24;
-      --podium-silver: #cbd5e1;
-      --podium-bronze: #d97706;
 
       --radius-sm: 8px;
       --radius-md: 12px;
@@ -64,6 +60,8 @@
       --movie-fg: #fda4af;
       --series-bg: rgba(245, 158, 11, 0.16);
       --series-fg: #fcd34d;
+      --watch-bg: rgba(56, 189, 248, 0.16);
+      --watch-fg: #7dd3fc;
       --genre-bg: rgba(168, 85, 247, 0.16);
       --genre-fg: #e9d5ff;
       --meta-bg: rgba(248, 245, 239, 0.06);
@@ -108,6 +106,8 @@
       --movie-fg: #be123c;
       --series-bg: rgba(180, 83, 9, 0.12);
       --series-fg: #92400e;
+      --watch-bg: rgba(2, 132, 199, 0.12);
+      --watch-fg: #0369a1;
       --genre-bg: rgba(126, 34, 206, 0.1);
       --genre-fg: #6b21a8;
       --meta-bg: rgba(26, 19, 23, 0.055);
@@ -128,13 +128,8 @@
     /* =======================================================================
        2. GLOBAL RESET & FLUID LAYOUT
        ======================================================================= */
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -148,28 +143,18 @@
       overflow-x: hidden;
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: 0;
-      background: transparent;
-    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: 0; background: transparent; }
 
     .container {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 16px 14px 56px;
     }
 
     @media (min-width: 640px) {
-      .container {
-        padding: 26px 22px 68px;
-      }
+      .container { padding: 26px 22px 68px; }
     }
 
     /* =======================================================================
@@ -194,9 +179,7 @@
     }
 
     @media (min-width: 768px) {
-      .marquee-header {
-        padding: 24px 26px;
-      }
+      .marquee-header { padding: 24px 26px; }
     }
 
     .header-row {
@@ -205,7 +188,7 @@
       gap: 16px;
     }
 
-    @media (min-width: 880px) {
+    @media (min-width: 960px) {
       .header-row {
         flex-direction: row;
         align-items: center;
@@ -264,9 +247,7 @@
       border: 1px solid var(--border-accent);
     }
 
-    :root[data-theme="light"] .version-pill {
-      color: #92400e;
-    }
+    :root[data-theme="light"] .version-pill { color: #92400e; }
 
     .brand-subtitle {
       margin: 4px 0 0;
@@ -330,9 +311,7 @@
       color: var(--amber-bright);
     }
 
-    :root[data-theme="light"] .ghost-btn.install-ready {
-      color: #92400e;
-    }
+    :root[data-theme="light"] .ghost-btn.install-ready { color: #92400e; }
 
     .cta-btn {
       display: inline-flex;
@@ -402,13 +381,8 @@
       text-overflow: ellipsis;
     }
 
-    .kpi-value.amber {
-      color: var(--amber-bright);
-    }
-
-    :root[data-theme="light"] .kpi-value.amber {
-      color: #b45309;
-    }
+    .kpi-value.amber { color: var(--amber-bright); }
+    :root[data-theme="light"] .kpi-value.amber { color: #b45309; }
 
     /* =======================================================================
        4. FILTERS, SEARCH, SORT & BACKUP / EXPORT TOOLBAR
@@ -423,6 +397,14 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+
+    .filter-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .type-segmented {
@@ -449,15 +431,20 @@
       color: #171104;
     }
 
+    .type-btn.watchlist-tab.is-active {
+      background: #38bdf8;
+      color: #082f49;
+    }
+
     .filter-controls {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 780px) {
       .filter-controls {
-        grid-template-columns: 1.6fr 1fr 1fr;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
       }
     }
 
@@ -478,7 +465,7 @@
     }
 
     .field-textarea {
-      min-height: 76px;
+      min-height: 72px;
       resize: vertical;
     }
 
@@ -519,9 +506,7 @@
     /* =======================================================================
        5. RANKING CARDS & SUB-RATING BREAKDOWN
        ======================================================================= */
-    .ranking-section {
-      margin-top: 20px;
-    }
+    .ranking-section { margin-top: 20px; }
 
     .ranking-header {
       display: flex;
@@ -562,21 +547,11 @@
       transition: border-color var(--ease);
     }
 
-    .movie-card:hover {
-      border-color: var(--border-accent);
-    }
-
-    .movie-card.rank-1 {
-      border-color: rgba(251, 191, 36, 0.55);
-    }
-
-    .movie-card.rank-2 {
-      border-color: rgba(203, 213, 225, 0.45);
-    }
-
-    .movie-card.rank-3 {
-      border-color: rgba(217, 119, 6, 0.45);
-    }
+    .movie-card:hover { border-color: var(--border-accent); }
+    .movie-card.rank-1 { border-color: rgba(251, 191, 36, 0.55); }
+    .movie-card.rank-2 { border-color: rgba(203, 213, 225, 0.45); }
+    .movie-card.rank-3 { border-color: rgba(217, 119, 6, 0.45); }
+    .movie-card.is-watchlist { border-style: dashed; border-color: rgba(56, 189, 248, 0.45); }
 
     .card-top {
       display: flex;
@@ -631,12 +606,26 @@
       border-color: transparent;
     }
 
+    .podium-badge.watch {
+      background: var(--watch-bg);
+      color: var(--watch-fg);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
     .card-title {
       margin: 0;
       font-size: 1.18rem;
       font-weight: 850;
       line-height: 1.25;
       word-break: break-word;
+    }
+
+    .year-tag {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-left: 6px;
     }
 
     .meta-pills {
@@ -656,24 +645,24 @@
       font-weight: 700;
     }
 
-    .pill-movie {
-      background: var(--movie-bg);
-      color: var(--movie-fg);
+    .pill-movie { background: var(--movie-bg); color: var(--movie-fg); }
+    .pill-series { background: var(--series-bg); color: var(--series-fg); }
+    .pill-watch { background: var(--watch-bg); color: var(--watch-fg); }
+    .pill-genre { background: var(--genre-bg); color: var(--genre-fg); }
+    .pill-meta { background: var(--meta-bg); color: var(--meta-fg); }
+
+    .credits-line {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.81rem;
+      color: var(--text-secondary);
     }
 
-    .pill-series {
-      background: var(--series-bg);
-      color: var(--series-fg);
-    }
-
-    .pill-genre {
-      background: var(--genre-bg);
-      color: var(--genre-fg);
-    }
-
-    .pill-meta {
-      background: var(--meta-bg);
-      color: var(--meta-fg);
+    .credits-line strong {
+      color: var(--text-primary);
+      font-weight: 700;
     }
 
     .score-callout {
@@ -696,9 +685,7 @@
       line-height: 1;
     }
 
-    :root[data-theme="light"] .score-num {
-      color: #b45309;
-    }
+    :root[data-theme="light"] .score-num { color: #b45309; }
 
     .score-denom {
       font-family: var(--font-mono);
@@ -713,9 +700,7 @@
       white-space: nowrap;
     }
 
-    :root[data-theme="light"] .stars-row {
-      color: #d97706;
-    }
+    :root[data-theme="light"] .stars-row { color: #d97706; }
 
     .breakdown-box {
       margin-top: 14px;
@@ -754,15 +739,11 @@
     }
 
     @media (min-width: 540px) {
-      .sub-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .sub-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (min-width: 920px) {
-      .sub-grid {
-        grid-template-columns: repeat(5, 1fr);
-      }
+      .sub-grid { grid-template-columns: repeat(5, 1fr); }
     }
 
     .sub-item {
@@ -770,6 +751,10 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 8px 10px;
+    }
+
+    .sub-item.is-na {
+      opacity: 0.52;
     }
 
     .sub-top {
@@ -807,9 +792,7 @@
       color: var(--amber-bright);
     }
 
-    :root[data-theme="light"] .sub-stars {
-      color: #d97706;
-    }
+    :root[data-theme="light"] .sub-stars { color: #d97706; }
 
     .notes-layout {
       margin-top: 12px;
@@ -819,12 +802,8 @@
     }
 
     @media (min-width: 768px) {
-      .notes-layout {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .note-card.span-all {
-        grid-column: 1 / -1;
-      }
+      .notes-layout { grid-template-columns: repeat(2, 1fr); }
+      .note-card.span-all { grid-column: 1 / -1; }
     }
 
     .note-card {
@@ -834,20 +813,9 @@
       background: var(--bg-elevated);
     }
 
-    .note-card.pros {
-      background: var(--pro-bg);
-      border-color: var(--pro-border);
-    }
-
-    .note-card.cons {
-      background: var(--con-bg);
-      border-color: var(--con-border);
-    }
-
-    .note-card.review {
-      background: var(--review-bg);
-      border-color: var(--review-border);
-    }
+    .note-card.pros { background: var(--pro-bg); border-color: var(--pro-border); }
+    .note-card.cons { background: var(--con-bg); border-color: var(--con-border); }
+    .note-card.review { background: var(--review-bg); border-color: var(--review-border); }
 
     .note-label {
       font-size: 0.74rem;
@@ -873,6 +841,7 @@
       padding-top: 10px;
       border-top: 1px solid var(--border-subtle);
       display: flex;
+      flex-wrap: wrap;
       justify-content: flex-end;
       gap: 8px;
     }
@@ -892,6 +861,14 @@
       border-color: var(--border-accent);
     }
 
+    .item-btn.promote {
+      background: var(--amber-soft);
+      border-color: var(--border-accent);
+      color: var(--amber-bright);
+    }
+
+    :root[data-theme="light"] .item-btn.promote { color: #92400e; }
+
     .item-btn.del:hover {
       background: var(--con-bg);
       border-color: var(--con-border);
@@ -907,12 +884,12 @@
     }
 
     /* =======================================================================
-       6. MODALS, TOAST & FOOTER
+       6. MODALS, STATS, TOAST & FOOTER
        ======================================================================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -922,13 +899,11 @@
       overflow-y: auto;
     }
 
-    .modal-overlay.is-open {
-      display: flex;
-    }
+    .modal-overlay.is-open { display: flex; }
 
     .modal-dialog {
       width: 100%;
-      max-width: 740px;
+      max-width: 780px;
       max-height: 92vh;
       overflow-y: auto;
       background: var(--bg-surface);
@@ -939,9 +914,7 @@
     }
 
     @media (min-width: 640px) {
-      .modal-dialog {
-        padding: 26px;
-      }
+      .modal-dialog { padding: 26px; }
     }
 
     .modal-head {
@@ -989,6 +962,11 @@
         grid-template-columns: repeat(3, 1fr);
         gap: 12px;
       }
+      .row-4 {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr 1fr 1fr;
+        gap: 12px;
+      }
     }
 
     .input-label {
@@ -1024,8 +1002,32 @@
       color: var(--amber-bright);
     }
 
-    :root[data-theme="light"] .chip-btn.is-active {
-      color: #92400e;
+    :root[data-theme="light"] .chip-btn.is-active { color: #92400e; }
+
+    .selected-genres-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .genre-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--genre-bg);
+      color: var(--genre-fg);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .genre-tag-pill button {
+      font-size: 0.75rem;
+      font-weight: 900;
+      opacity: 0.8;
+      padding: 0 2px;
     }
 
     .subratings-editor {
@@ -1055,31 +1057,44 @@
       color: var(--amber-bright);
     }
 
-    :root[data-theme="light"] .avg-preview-num {
-      color: #b45309;
-    }
+    :root[data-theme="light"] .avg-preview-num { color: #b45309; }
 
     .criteria-row {
       padding: 10px 0;
       border-top: 1px solid var(--border-subtle);
     }
 
-    .criteria-row:first-of-type {
-      border-top: 0;
-      padding-top: 2px;
-    }
+    .criteria-row:first-of-type { border-top: 0; padding-top: 2px; }
+    .criteria-row.is-disabled { opacity: 0.48; }
 
     .criteria-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 6px;
     }
 
+    .criteria-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .criteria-title {
       font-size: 0.86rem;
       font-weight: 800;
+    }
+
+    .na-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
     }
 
     .criteria-controls {
@@ -1093,9 +1108,7 @@
       color: var(--amber-bright);
     }
 
-    :root[data-theme="light"] .criteria-stars {
-      color: #d97706;
-    }
+    :root[data-theme="light"] .criteria-stars { color: #d97706; }
 
     .criteria-num {
       width: 68px;
@@ -1132,6 +1145,45 @@
       border: 1px solid var(--border-subtle);
       font-size: 0.86rem;
       font-weight: 700;
+    }
+
+    .stats-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stats-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    .stats-card h3 {
+      margin: 0 0 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--amber);
+    }
+
+    .stat-bar-row {
+      margin-bottom: 9px;
+    }
+
+    .stat-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 3px;
     }
 
     .toast-msg {
@@ -1172,17 +1224,9 @@
     }
 
     @media print {
-      body {
-        background: #ffffff !important;
-        color: #111111 !important;
-      }
-      .no-print, .header-actions, .filter-panel, .card-actions, .breakdown-toggle {
-        display: none !important;
-      }
-      .container {
-        max-width: 100%;
-        padding: 0;
-      }
+      body { background: #ffffff !important; color: #111111 !important; }
+      .no-print, .header-actions, .filter-panel, .card-actions, .breakdown-toggle { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
       .marquee-header, .movie-card, .breakdown-box, .note-card, .sub-item {
         box-shadow: none !important;
         background: #ffffff !important;
@@ -1216,9 +1260,9 @@
             <div class="brand-title-line">
               <h1 class="brand-title" data-i18n="appTitle">FSL Cinema</h1>
               <span class="brand-byline" data-i18n="byline">by Fran SaLou</span>
-              <span class="version-pill">v1.5.1</span>
+              <span class="version-pill">v1.6.0</span>
             </div>
-            <p class="brand-subtitle" data-i18n="subtitle">Ranking personal de películas y series con promedio por categorías</p>
+            <p class="brand-subtitle" data-i18n="subtitle">Ranking personal de películas, series y watchlist con ficha completa</p>
           </div>
         </div>
 
@@ -1228,6 +1272,16 @@
             <button type="button" class="lang-btn" data-lang="en">EN</button>
             <button type="button" class="lang-btn" data-lang="pt">PT</button>
           </div>
+
+          <button type="button" class="ghost-btn" id="statsBtn">
+            <span>📊</span>
+            <span data-i18n="statsBtn">Estadísticas</span>
+          </button>
+
+          <button type="button" class="ghost-btn" id="weightsBtn">
+            <span>⚖️</span>
+            <span data-i18n="weightsBtn">Pesos</span>
+          </button>
 
           <button type="button" class="ghost-btn" id="installAppBtn">
             <span>📲</span>
@@ -1248,15 +1302,15 @@
 
       <section class="kpi-grid" aria-label="Summary KPIs">
         <div class="kpi-card">
-          <div class="kpi-label" data-i18n="kpiTotal">Total títulos</div>
+          <div class="kpi-label" data-i18n="kpiTotal">Vistos en ranking</div>
           <div class="kpi-value" id="kpiTotal">0</div>
           <div class="kpi-sub" id="kpiSplit">0 · 0</div>
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-label" data-i18n="kpiMoviesSeries">Películas vs. Series</div>
-          <div class="kpi-value" id="kpiMoviesVsSeries">0 / 0</div>
-          <div class="kpi-sub" id="kpiRatioLabel">—</div>
+          <div class="kpi-label" data-i18n="kpiWatchlist">Pendientes (Watchlist)</div>
+          <div class="kpi-value" id="kpiWatchlistCount">0</div>
+          <div class="kpi-sub" id="kpiWatchlistSub">—</div>
         </div>
 
         <div class="kpi-card">
@@ -1277,10 +1331,13 @@
          FILTERS, SEARCH, SORT & BACKUP / EXPORT TOOLBAR
          ===================================================================== -->
     <section class="filter-panel no-print" aria-label="Filters and actions">
-      <div class="type-segmented" role="group" aria-label="Type filter">
-        <button type="button" class="type-btn is-active" data-type="all" data-i18n="filterAll">Todos</button>
-        <button type="button" class="type-btn" data-type="movie" data-i18n="filterMovies">Películas</button>
-        <button type="button" class="type-btn" data-type="series" data-i18n="filterSeries">Series</button>
+      <div class="filter-top-row">
+        <div class="type-segmented" role="group" aria-label="Type filter">
+          <button type="button" class="type-btn is-active" data-type="all" data-i18n="filterAll">Todos (Vistos)</button>
+          <button type="button" class="type-btn" data-type="movie" data-i18n="filterMovies">Películas</button>
+          <button type="button" class="type-btn" data-type="series" data-i18n="filterSeries">Series</button>
+          <button type="button" class="type-btn watchlist-tab" data-type="watchlist" data-i18n="filterWatchlist">📌 Pendientes</button>
+        </div>
       </div>
 
       <div class="filter-controls">
@@ -1289,18 +1346,23 @@
           id="searchInput"
           class="field-input"
           data-i18n-placeholder="searchPlaceholder"
-          placeholder="Buscar título, género, plataforma, reseña, lo bueno o lo malo..."
+          placeholder="Buscar título, director, reparto, género, año, plataforma o reseña..."
         />
 
         <select id="genreFilter" class="field-select" aria-label="Genre filter">
           <option value="__ALL__" data-i18n="allGenres">Todos los géneros</option>
         </select>
 
+        <select id="platformFilter" class="field-select" aria-label="Platform filter">
+          <option value="__ALL__" data-i18n="allPlatforms">Todas las plataformas</option>
+        </select>
+
         <select id="sortSelect" class="field-select" aria-label="Sort order">
           <option value="score_desc" data-i18n="sortScoreDesc">Puntaje: mayor a menor</option>
           <option value="score_asc" data-i18n="sortScoreAsc">Puntaje: menor a mayor</option>
-          <option value="date_desc" data-i18n="sortDateDesc">Fecha: más recientes</option>
-          <option value="date_asc" data-i18n="sortDateAsc">Fecha: más antiguos</option>
+          <option value="year_desc" data-i18n="sortYearDesc">Año prod.: más nuevos</option>
+          <option value="date_desc" data-i18n="sortDateDesc">Fecha vista: recientes</option>
+          <option value="date_asc" data-i18n="sortDateAsc">Fecha vista: antiguos</option>
           <option value="title_asc" data-i18n="sortTitleAsc">Título (A–Z)</option>
         </select>
       </div>
@@ -1310,7 +1372,7 @@
         <button type="button" class="tool-btn" id="copyJsonBtn" data-i18n="copyJson">📋 Copiar JSON</button>
         <button type="button" class="tool-btn" id="importJsonBtn" data-i18n="importJson">⬆️ Importar JSON</button>
         <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
-        <button type="button" class="tool-btn" id="exportPngBtn" data-i18n="exportPng">🖼️ Exportar PNG</button>
+        <button type="button" class="tool-btn" id="exportPngBtn" data-i18n="exportPng">🖼️ Exportar Top PNG</button>
         <button type="button" class="tool-btn" id="printPdfBtn" data-i18n="printPdf">🖨️ Imprimir / PDF</button>
         <button type="button" class="tool-btn" id="loadSamplesBtn" data-i18n="loadSamples">🎬 Cargar ejemplos</button>
         <button type="button" class="tool-btn danger" id="clearAllBtn" data-i18n="clearAll">🗑️ Borrar todo</button>
@@ -1323,8 +1385,8 @@
     <main class="ranking-section">
       <div class="ranking-header">
         <h2 class="ranking-heading">
-          <span>🏆</span>
-          <span data-i18n="rankingTitle">Ranking</span>
+          <span id="rankingEmoji">🏆</span>
+          <span id="rankingHeadingText" data-i18n="rankingTitle">Ranking</span>
         </h2>
         <span class="ranking-count" id="rankingCount">0</span>
       </div>
@@ -1335,7 +1397,7 @@
     <footer class="site-footer no-print">
       <span>FSL Cinema · by Fran SaLou</span>
       <span>•</span>
-      <span class="version-pill">v1.5.1</span>
+      <span class="version-pill">v1.6.0</span>
       <span>•</span>
       <span data-i18n="footerInfo">Listo para GitHub Pages y uso offline con respaldo automático</span>
     </footer>
@@ -1354,26 +1416,48 @@
       <form id="entryForm" class="modal-form" novalidate>
         <input type="hidden" id="editIdInput" />
 
-        <div>
-          <label for="titleInput" class="input-label" data-i18n="labelTitle">Título *</label>
-          <input
-            type="text"
-            id="titleInput"
-            class="field-input"
-            maxlength="140"
-            required
-            data-i18n-placeholder="phTitle"
-            placeholder="Ej. Dune: Parte Dos, Severance..."
-          />
+        <div class="row-2">
+          <div>
+            <label for="titleInput" class="input-label" data-i18n="labelTitle">Título *</label>
+            <input
+              type="text"
+              id="titleInput"
+              class="field-input"
+              maxlength="140"
+              required
+              data-i18n-placeholder="phTitle"
+              placeholder="Ej. Dune: Parte Dos, Severance..."
+            />
+          </div>
+
+          <div>
+            <label for="statusInput" class="input-label" data-i18n="labelStatus">Estado</label>
+            <select id="statusInput" class="field-select">
+              <option value="watched" data-i18n="statusWatched">✅ Visto (Calificar en Ranking)</option>
+              <option value="watchlist" data-i18n="statusWatchlist">📌 Pendiente (Watchlist)</option>
+            </select>
+          </div>
         </div>
 
-        <div class="row-3">
+        <div class="row-4">
           <div>
             <label for="typeInput" class="input-label" data-i18n="labelType">Tipo</label>
             <select id="typeInput" class="field-select">
               <option value="movie" data-i18n="typeMovie">Película</option>
               <option value="series" data-i18n="typeSeries">Serie</option>
             </select>
+          </div>
+
+          <div>
+            <label for="prodYearInput" class="input-label" data-i18n="labelProdYear">Año prod.</label>
+            <input
+              type="number"
+              id="prodYearInput"
+              class="field-input"
+              min="1888"
+              max="2035"
+              placeholder="2024"
+            />
           </div>
 
           <div>
@@ -1384,7 +1468,7 @@
               class="field-input"
               maxlength="60"
               data-i18n-placeholder="phDuration"
-              placeholder="Ej. 2h 28m, 48m/ep, 8 eps"
+              placeholder="Ej. 2h 28m, 48m/ep"
             />
           </div>
 
@@ -1395,6 +1479,32 @@
         </div>
 
         <div class="chips-strip" id="durationChips"></div>
+
+        <div class="row-2">
+          <div>
+            <label for="directorInput" class="input-label" data-i18n="labelDirector">Director / Creador</label>
+            <input
+              type="text"
+              id="directorInput"
+              class="field-input"
+              maxlength="120"
+              data-i18n-placeholder="phDirector"
+              placeholder="Ej. Denis Villeneuve, Christopher Nolan..."
+            />
+          </div>
+
+          <div>
+            <label for="castInput" class="input-label" data-i18n="labelCast">Reparto principal</label>
+            <input
+              type="text"
+              id="castInput"
+              class="field-input"
+              maxlength="220"
+              data-i18n-placeholder="phCast"
+              placeholder="Ej. Timothée Chalamet, Zendaya, Rebecca Ferguson..."
+            />
+          </div>
+        </div>
 
         <div class="row-2">
           <div>
@@ -1420,26 +1530,27 @@
           </div>
 
           <div>
-            <label for="genreInput" class="input-label" data-i18n="labelGenre">Género</label>
+            <label for="genreInput" class="input-label" data-i18n="labelGenre">Géneros (multi-género, separados por coma o clic)</label>
             <input
               type="text"
               id="genreInput"
               class="field-input"
-              maxlength="60"
+              maxlength="140"
               list="genreSuggestions"
               data-i18n-placeholder="phGenre"
-              placeholder="Ej. Ciencia Ficción, Thriller, Drama..."
+              placeholder="Ej. Policial, Drama, Thriller..."
             />
             <datalist id="genreSuggestions"></datalist>
+            <div class="selected-genres-bar" id="selectedGenresBar"></div>
             <div class="chips-strip" id="genreChips"></div>
           </div>
         </div>
 
         <!-- 5 Sub-Ratings & Automatic Live Average -->
-        <div class="subratings-editor">
+        <div class="subratings-editor" id="subratingsEditorBox">
           <div class="avg-preview-bar">
             <div>
-              <div class="input-label" style="margin-bottom:2px;" data-i18n="liveAvgLabel">Promedio automático (5 categorías)</div>
+              <div class="input-label" style="margin-bottom:2px;" data-i18n="liveAvgLabel">Promedio automático (categorías activas)</div>
               <div class="stars-row" id="liveAvgStars">★★★★☆</div>
             </div>
             <div style="text-align:right;">
@@ -1451,7 +1562,7 @@
           <div id="criteriaList"></div>
         </div>
 
-        <div class="row-2">
+        <div class="row-2" id="prosConsRow">
           <div>
             <label for="prosInput" class="input-label" data-i18n="labelPros">Lo bueno</label>
             <textarea
@@ -1476,13 +1587,13 @@
         </div>
 
         <div>
-          <label for="reviewInput" class="input-label" data-i18n="labelReview">Reseña</label>
+          <label for="reviewInput" class="input-label" data-i18n="labelReview">Reseña / Notas</label>
           <textarea
             id="reviewInput"
             class="field-textarea"
             maxlength="800"
             data-i18n-placeholder="phReview"
-            placeholder="Tu reseña y recomendación general..."
+            placeholder="Tu reseña, recomendación o motivo por el que querés verla..."
           ></textarea>
         </div>
 
@@ -1491,6 +1602,42 @@
           <button type="submit" class="cta-btn" data-i18n="saveEntry">Guardar entrada</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       WEIGHTS CONFIGURATION MODAL
+       ======================================================================= -->
+  <div class="modal-overlay" id="weightsModal" role="dialog" aria-modal="true" aria-labelledby="weightsModalHeading">
+    <div class="modal-dialog" style="max-width: 520px;">
+      <div class="modal-head">
+        <h2 class="modal-heading" id="weightsModalHeading" data-i18n="weightsHeading">⚖️ Ponderación de criterios</h2>
+        <button type="button" class="close-btn" id="closeWeightsModal" aria-label="Close">✕</button>
+      </div>
+      <p style="margin:12px 0 6px; font-size:0.86rem; color:var(--text-secondary);" data-i18n="weightsDesc">
+        Ajustá el peso relativo de cada categoría (por defecto 1.0x igual para todas).
+      </p>
+      <div id="weightsEditorList"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn-cancel" id="resetWeightsBtn" data-i18n="resetWeights">Restablecer (1.0x)</button>
+        <button type="button" class="cta-btn" id="saveWeightsBtn" data-i18n="saveWeights">Aplicar pesos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       STATISTICS MODAL
+       ======================================================================= -->
+  <div class="modal-overlay" id="statsModal" role="dialog" aria-modal="true" aria-labelledby="statsModalHeading">
+    <div class="modal-dialog" style="max-width: 780px;">
+      <div class="modal-head">
+        <h2 class="modal-heading" id="statsModalHeading" data-i18n="statsHeading">📊 Estadísticas FSL Cinema</h2>
+        <button type="button" class="close-btn" id="closeStatsModal" aria-label="Close">✕</button>
+      </div>
+      <div id="statsBody" class="stats-grid"></div>
+      <div class="modal-foot">
+        <button type="button" class="cta-btn" id="okStatsBtn" data-i18n="confirm">Cerrar</button>
+      </div>
     </div>
   </div>
 
@@ -1518,6 +1665,24 @@
       "use strict";
 
       /* =====================================================================
+         POLYFILL FOR CANVAS ROUNDRECT (OLDER WEBVIEW / SAFARI COMPATIBILITY)
+         ===================================================================== */
+      if (typeof CanvasRenderingContext2D !== "undefined" && !CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+          const rad = typeof r === "number" ? r : (Array.isArray(r) ? r[0] : 0);
+          const rr = Math.min(rad, w / 2, h / 2);
+          this.beginPath();
+          this.moveTo(x + rr, y);
+          this.arcTo(x + w, y, x + w, y + h, rr);
+          this.arcTo(x + w, y + h, x, y + h, rr);
+          this.arcTo(x, y + h, x, y, rr);
+          this.arcTo(x, y, x + w, y, rr);
+          this.closePath();
+          return this;
+        };
+      }
+
+      /* =====================================================================
          PERSISTENCE WITH AUTOMATIC IN-MEMORY FALLBACK
          ===================================================================== */
       const memoryFallback = new Map();
@@ -1528,9 +1693,7 @@
             const v = window.localStorage.getItem(key);
             if (v !== null) return v;
           }
-        } catch (_err) {
-          // Fallback to in-memory map when storage is restricted
-        }
+        } catch (_err) {}
         return memoryFallback.has(key) ? memoryFallback.get(key) : null;
       }
 
@@ -1541,19 +1704,19 @@
           if (window.localStorage) {
             window.localStorage.setItem(key, str);
           }
-        } catch (_err) {
-          // Keep operating cleanly from memoryFallback
-        }
+        } catch (_err) {}
       }
 
       /* =====================================================================
          CONSTANTS, CRITERIA & I18N DICTIONARIES (ES / EN / PT)
          ===================================================================== */
-      const APP_VERSION = "v1.5.1";
+      const APP_VERSION = "v1.6.0";
       const STORAGE = {
-        ENTRIES: "fsl_cinema_entries_v150",
-        LANG: "fsl_cinema_lang_v150",
-        THEME: "fsl_cinema_theme_v150"
+        ENTRIES: "fsl_cinema_entries_v160",
+        LEGACY_V150: "fsl_cinema_entries_v150",
+        LANG: "fsl_cinema_lang_v160",
+        THEME: "fsl_cinema_theme_v160",
+        WEIGHTS: "fsl_cinema_weights_v160"
       };
 
       const CRITERIA = ["historia", "escenografia", "actores", "extras", "efectos"];
@@ -1562,58 +1725,72 @@
         es: {
           appTitle: "FSL Cinema",
           byline: "by Fran SaLou",
-          subtitle: "Ranking personal de películas y series con promedio por categorías",
+          subtitle: "Ranking personal de películas, series y watchlist con ficha completa",
+          statsBtn: "Estadísticas",
+          weightsBtn: "Pesos",
           installApp: "Instalar",
           installedToast: "FSL Cinema instalado en el dispositivo.",
           installGuideHeading: "Instalar FSL Cinema",
-          installGuideBody: "Abrí el menú del navegador (⋮ o compartir) y tocá <b>«Instalar aplicación»</b> o <b>«Agregar a la pantalla principal»</b>.",
+          installGuideBody: "Abrí el menú del navegador (⋮ o Compartir) y tocá <b>«Instalar aplicación»</b> o <b>«Agregar a la pantalla principal»</b>.",
           lightMode: "Claro",
           darkMode: "Oscuro",
           newEntry: "Nueva entrada",
-          kpiTotal: "Total títulos",
-          kpiMoviesSeries: "Películas vs. Series",
+          kpiTotal: "Vistos en ranking",
+          kpiWatchlist: "Pendientes (Watchlist)",
           kpiAvg: "Promedio general",
           kpiTop: "Mejor puntaje",
           moviesLabel: "películas",
           seriesLabel: "series",
-          filterAll: "Todos",
+          filterAll: "Todos (Vistos)",
           filterMovies: "Películas",
           filterSeries: "Series",
-          searchPlaceholder: "Buscar título, género, plataforma, reseña, lo bueno o lo malo...",
+          filterWatchlist: "📌 Pendientes",
+          searchPlaceholder: "Buscar título, director, reparto, género, año, plataforma o reseña...",
           allGenres: "Todos los géneros",
+          allPlatforms: "Todas las plataformas",
           sortScoreDesc: "Puntaje: mayor a menor",
           sortScoreAsc: "Puntaje: menor a mayor",
-          sortDateDesc: "Fecha: más recientes",
-          sortDateAsc: "Fecha: más antiguos",
+          sortYearDesc: "Año prod.: más nuevos",
+          sortDateDesc: "Fecha vista: recientes",
+          sortDateAsc: "Fecha vista: antiguos",
           sortTitleAsc: "Título (A–Z)",
           exportJson: "⬇️ Exportar JSON",
           copyJson: "📋 Copiar JSON",
           importJson: "⬆️ Importar JSON",
-          exportPng: "🖼️ Exportar PNG",
+          exportPng: "🖼️ Exportar Top PNG",
           printPdf: "🖨️ Imprimir / PDF",
           loadSamples: "🎬 Cargar ejemplos",
           clearAll: "🗑️ Borrar todo",
           rankingTitle: "Ranking",
+          watchlistTitle: "Lista de Pendientes (Watchlist)",
           footerInfo: "Listo para GitHub Pages y uso offline con respaldo automático",
           modalAddHeading: "Nueva entrada",
           modalEditHeading: "Editar entrada",
           labelTitle: "Título *",
           phTitle: "Ej. Dune: Parte Dos, Severance...",
+          labelStatus: "Estado",
+          statusWatched: "✅ Visto (Calificar en Ranking)",
+          statusWatchlist: "📌 Pendiente (Watchlist)",
           labelType: "Tipo",
           typeMovie: "Película",
           typeSeries: "Serie",
+          labelProdYear: "Año prod.",
           labelDuration: "Duración",
-          phDuration: "Ej. 2h 28m, 48m/ep, 8 eps",
-          durationPresets: ["1h 45m", "2h 28m", "2h 46m", "48m/ep", "8 eps", "2 temporadas"],
+          phDuration: "Ej. 2h 28m, 48m/ep",
+          durationPresets: ["1h 45m", "2h 15m", "2h 46m", "48m/ep", "8 eps", "2 temporadas"],
           labelWatchDate: "Fecha vista",
+          labelDirector: "Director / Creador",
+          phDirector: "Ej. Denis Villeneuve, Christopher Nolan...",
+          labelCast: "Reparto principal",
+          phCast: "Ej. Timothée Chalamet, Zendaya, Rebecca Ferguson...",
           labelPlatform: "Plataforma",
           phPlatform: "Netflix, Prime Video, Max, Disney+, Apple TV+, Cine...",
           platformPresets: ["Netflix", "Prime Video", "Max", "Disney+", "Apple TV+", "Cine"],
-          labelGenre: "Género",
-          phGenre: "Ej. Ciencia Ficción, Thriller, Drama...",
+          labelGenre: "Géneros (multi-género, separados por coma o clic)",
+          phGenre: "Ej. Policial, Drama, Thriller...",
           genrePresets: [
-            "Acción", "Drama", "Ciencia Ficción", "Thriller", "Comedia",
-            "Terror", "Animación", "Aventura", "Misterio", "Crimen"
+            "Acción", "Drama", "Ciencia Ficción", "Thriller", "Policial",
+            "Comedia", "Terror", "Animación", "Aventura", "Misterio", "Crimen", "Suspenso"
           ],
           criteriaNames: {
             historia: "Historia",
@@ -1622,7 +1799,8 @@
             extras: "Extras",
             efectos: "Efectos"
           },
-          liveAvgLabel: "Promedio automático (5 categorías)",
+          naLabel: "N/A",
+          liveAvgLabel: "Promedio automático (categorías activas)",
           breakdownHeading: "Desglose por categorías",
           showDetails: "Ver desglose",
           hideDetails: "Ocultar desglose",
@@ -1630,89 +1808,127 @@
           phPros: "Puntos altos, dirección, ritmo, escenas destacadas...",
           labelCons: "Lo malo",
           phCons: "Puntos flojos, ritmo irregular, aspectos a mejorar...",
-          labelReview: "Reseña",
-          phReview: "Tu reseña y recomendación general...",
+          labelReview: "Reseña / Notas",
+          phReview: "Tu reseña, recomendación o motivo por el que querés verla...",
           cancel: "Cancelar",
           saveEntry: "Guardar entrada",
           confirm: "Confirmar",
           edit: "✏️ Editar",
           delete: "🗑️ Eliminar",
+          shareCard: "📲 Ficha PNG",
+          rateNow: "⭐ Calificar ahora",
+          directorTag: "Dir.",
+          castTag: "Reparto",
           emptyHeading: "No hay entradas para este filtro",
           emptySub: "Creá una nueva entrada, cambiá los filtros o cargá los ejemplos.",
           toastTitleMissing: "Ingresá un título antes de guardar.",
-          toastSaved: "Entrada guardada en el ranking.",
+          toastSaved: "Entrada guardada correctamente.",
           toastDeleted: "Entrada eliminada.",
           toastJsonCopied: "JSON copiado al portapapeles.",
           toastJsonExported: "JSON exportado correctamente.",
-          toastJsonImported: "Ranking importado correctamente.",
+          toastJsonImported: "Datos importados correctamente.",
           toastJsonBad: "El JSON no es válido o no contiene entradas.",
-          toastPngExported: "Imagen PNG del ranking descargada.",
+          toastPngExported: "Imagen PNG descargada.",
+          toastCardExported: "Ficha individual PNG lista para WhatsApp.",
           toastSamplesLoaded: "Ejemplos cargados.",
-          toastCleared: "Ranking vaciado.",
+          toastCleared: "Lista vaciada.",
+          toastWeightsSaved: "Ponderación aplicada y promedios recalculados.",
+          weightsHeading: "⚖️ Ponderación de criterios",
+          weightsDesc: "Ajustá el peso relativo de cada categoría (por defecto 1.0x igual para todas).",
+          resetWeights: "Restablecer (1.0x)",
+          saveWeights: "Aplicar pesos",
+          statsHeading: "📊 Estadísticas FSL Cinema",
+          statByPlatform: "Promedio por Plataforma",
+          statByGenre: "Géneros más vistos y mejor puntuados",
+          statByCategory: "Promedio global por Categoría",
+          statFormatSplit: "Películas vs. Series (Vistos)",
+          noStatsData: "Agregá títulos vistos para ver estadísticas.",
           importHeading: "Importar JSON",
           importPrompt: "Elegí un archivo .json o pegá el JSON abajo:",
           chooseFile: "Elegir archivo .json",
           delHeading: "Eliminar entrada",
-          delMsg: (t) => `¿Eliminar "${t}" del ranking?`,
+          delMsg: (t) => `¿Eliminar "${t}" de tu lista?`,
           samplesHeading: "Cargar ejemplos",
           samplesMsg: "¿Reemplazar la lista actual por los ejemplos iniciales?",
           clearHeading: "Borrar todo",
-          clearMsg: "¿Seguro que querés borrar todas las entradas del ranking?",
+          clearMsg: "¿Seguro que querés borrar todas las entradas?",
           samples: [
             {
               title: "Dune: Parte Dos",
+              status: "watched",
               type: "movie",
-              genre: "Ciencia Ficción",
+              prodYear: 2024,
+              director: "Denis Villeneuve",
+              cast: "Timothée Chalamet, Zendaya, Rebecca Ferguson, Javier Bardem",
+              genres: ["Ciencia Ficción", "Aventura", "Drama"],
               duration: "2h 46m",
               platform: "Max",
               watchDate: "2026-11-18",
               scores: { historia: 8.5, escenografia: 9.5, actores: 9.0, extras: 9.0, efectos: 9.5 },
+              naCriteria: [],
               pros: "Escala monumental, fotografía imponente y diseño sonoro envolvente.",
               cons: "El tramo final resuelve rápido algunas subtramas.",
               review: "Cine épico en estado puro con una puesta en escena inolvidable."
             },
             {
               title: "Severance",
+              status: "watched",
               type: "series",
-              genre: "Thriller",
+              prodYear: 2022,
+              director: "Ben Stiller, Dan Erickson",
+              cast: "Adam Scott, Britt Lower, John Turturro, Patricia Arquette",
+              genres: ["Thriller", "Ciencia Ficción", "Misterio"],
               duration: "48m/ep",
               platform: "Apple TV+",
               watchDate: "2026-10-29",
               scores: { historia: 9.5, escenografia: 9.5, actores: 9.0, extras: 8.5, efectos: 8.0 },
+              naCriteria: [],
               pros: "Premisa inquietante, dirección de arte precisa y tensión sostenida.",
               cons: "Deja varios misterios centrales abiertos entre temporadas.",
               review: "Thriller psicológico hipnótico, elegante y muy bien escrito."
             },
             {
               title: "Parasite",
+              status: "watched",
               type: "movie",
-              genre: "Drama",
+              prodYear: 2019,
+              director: "Bong Joon-ho",
+              cast: "Song Kang-ho, Lee Sun-kyun, Cho Yeo-jeong, Choi Woo-shik",
+              genres: ["Drama", "Thriller", "Policial"],
               duration: "2h 12m",
               platform: "Prime Video",
               watchDate: "2026-09-14",
               scores: { historia: 9.5, escenografia: 9.0, actores: 9.5, extras: 8.5, efectos: 8.0 },
+              naCriteria: ["efectos"],
               pros: "Guion afiladísimo, transiciones de tono limpias y elenco brillante.",
               cons: "Quien espere humor liviano todo el tiempo puede sorprenderse.",
               review: "Relato tenso y certero que mantiene la atención de inicio a fin."
             },
             {
-              title: "The Bear",
+              title: "True Detective (T1)",
+              status: "watchlist",
               type: "series",
-              genre: "Drama",
+              prodYear: 2014,
+              director: "Cary Joji Fukunaga, Nic Pizzolatto",
+              cast: "Matthew McConaughey, Woody Harrelson, Michelle Monaghan",
+              genres: ["Policial", "Drama", "Misterio"],
               duration: "8 eps",
-              platform: "Disney+",
-              watchDate: "2026-08-22",
-              scores: { historia: 8.5, escenografia: 8.5, actores: 9.5, extras: 8.5, efectos: 7.5 },
-              pros: "Actuaciones intensas y escenas de cocina llenas de urgencia.",
-              cons: "La presión constante puede resultar pesada en maratones largos.",
-              review: "Retrato vibrante sobre vocación, presión y vínculos familiares."
+              platform: "Max",
+              watchDate: "",
+              scores: { historia: 8.0, escenografia: 8.0, actores: 8.0, extras: 8.0, efectos: 8.0 },
+              naCriteria: [],
+              pros: "",
+              cons: "",
+              review: "Recomendada por su atmósfera oscura y actuaciones."
             }
           ]
         },
         en: {
           appTitle: "FSL Cinema",
           byline: "by Fran SaLou",
-          subtitle: "Personal movie & series ranking with category averages",
+          subtitle: "Personal movie, series & watchlist ranking with full credits",
+          statsBtn: "Stats",
+          weightsBtn: "Weights",
           installApp: "Install",
           installedToast: "FSL Cinema installed on your device.",
           installGuideHeading: "Install FSL Cinema",
@@ -1720,50 +1936,62 @@
           lightMode: "Light",
           darkMode: "Dark",
           newEntry: "New Entry",
-          kpiTotal: "Total Titles",
-          kpiMoviesSeries: "Movies vs. Series",
+          kpiTotal: "Watched in Ranking",
+          kpiWatchlist: "Watchlist",
           kpiAvg: "Overall Average",
           kpiTop: "Top Score",
           moviesLabel: "movies",
           seriesLabel: "series",
-          filterAll: "All",
+          filterAll: "All (Watched)",
           filterMovies: "Movies",
           filterSeries: "Series",
-          searchPlaceholder: "Search title, genre, platform, review, pros or cons...",
+          filterWatchlist: "📌 Watchlist",
+          searchPlaceholder: "Search title, director, cast, genre, year, platform or review...",
           allGenres: "All genres",
+          allPlatforms: "All platforms",
           sortScoreDesc: "Score: high to low",
           sortScoreAsc: "Score: low to high",
+          sortYearDesc: "Prod. year: newest",
           sortDateDesc: "Watch date: newest",
           sortDateAsc: "Watch date: oldest",
           sortTitleAsc: "Title (A–Z)",
           exportJson: "⬇️ Export JSON",
           copyJson: "📋 Copy JSON",
           importJson: "⬆️ Import JSON",
-          exportPng: "🖼️ Export PNG",
+          exportPng: "🖼️ Export Top PNG",
           printPdf: "🖨️ Print / PDF",
           loadSamples: "🎬 Reset demo",
           clearAll: "🗑️ Clear all",
           rankingTitle: "Ranking",
+          watchlistTitle: "Watchlist",
           footerInfo: "Ready for GitHub Pages and offline use with safe fallback",
           modalAddHeading: "New Entry",
           modalEditHeading: "Edit Entry",
           labelTitle: "Title *",
           phTitle: "e.g. Dune: Part Two, Severance...",
+          labelStatus: "Status",
+          statusWatched: "✅ Watched (Score in Ranking)",
+          statusWatchlist: "📌 Watchlist (To Watch)",
           labelType: "Type",
           typeMovie: "Movie",
           typeSeries: "Series",
+          labelProdYear: "Prod. Year",
           labelDuration: "Duration",
-          phDuration: "e.g. 2h 28m, 48m/ep, 8 eps",
-          durationPresets: ["1h 45m", "2h 28m", "2h 46m", "48m/ep", "8 eps", "2 seasons"],
+          phDuration: "e.g. 2h 28m, 48m/ep",
+          durationPresets: ["1h 45m", "2h 15m", "2h 46m", "48m/ep", "8 eps", "2 seasons"],
           labelWatchDate: "Watch Date",
+          labelDirector: "Director / Creator",
+          phDirector: "e.g. Denis Villeneuve, Christopher Nolan...",
+          labelCast: "Main Cast",
+          phCast: "e.g. Timothée Chalamet, Zendaya...",
           labelPlatform: "Platform",
           phPlatform: "Netflix, Prime Video, Max, Disney+, Apple TV+, Theater...",
           platformPresets: ["Netflix", "Prime Video", "Max", "Disney+", "Apple TV+", "Theater"],
-          labelGenre: "Genre",
-          phGenre: "e.g. Sci-Fi, Thriller, Drama...",
+          labelGenre: "Genres (multi-genre, comma-separated or click)",
+          phGenre: "e.g. Crime, Drama, Thriller...",
           genrePresets: [
-            "Action", "Drama", "Sci-Fi", "Thriller", "Comedy",
-            "Horror", "Animation", "Adventure", "Mystery", "Crime"
+            "Action", "Drama", "Sci-Fi", "Thriller", "Crime",
+            "Comedy", "Horror", "Animation", "Adventure", "Mystery"
           ],
           criteriaNames: {
             historia: "Story",
@@ -1772,7 +2000,8 @@
             extras: "Extras",
             efectos: "Effects"
           },
-          liveAvgLabel: "Automatic average (5 categories)",
+          naLabel: "N/A",
+          liveAvgLabel: "Automatic average (active categories)",
           breakdownHeading: "Category Breakdown",
           showDetails: "Show breakdown",
           hideDetails: "Hide breakdown",
@@ -1780,89 +2009,93 @@
           phPros: "Highlights, direction, pacing, standout scenes...",
           labelCons: "Cons",
           phCons: "Weak spots, uneven pacing, areas to improve...",
-          labelReview: "Review",
-          phReview: "Your overall review and recommendation...",
+          labelReview: "Review / Notes",
+          phReview: "Your review or reason to watch...",
           cancel: "Cancel",
           saveEntry: "Save Entry",
           confirm: "Confirm",
           edit: "✏️ Edit",
           delete: "🗑️ Delete",
+          shareCard: "📲 Share PNG",
+          rateNow: "⭐ Rate now",
+          directorTag: "Dir.",
+          castTag: "Cast",
           emptyHeading: "No entries match your filters",
           emptySub: "Add a new entry, adjust your filters, or load sample titles.",
           toastTitleMissing: "Please enter a title before saving.",
-          toastSaved: "Entry saved to ranking.",
+          toastSaved: "Entry saved.",
           toastDeleted: "Entry deleted.",
           toastJsonCopied: "JSON copied to clipboard.",
           toastJsonExported: "JSON file exported.",
-          toastJsonImported: "Ranking imported successfully.",
+          toastJsonImported: "Data imported successfully.",
           toastJsonBad: "Invalid JSON or missing entries list.",
           toastPngExported: "Ranking PNG image downloaded.",
+          toastCardExported: "Individual PNG card downloaded.",
           toastSamplesLoaded: "Sample entries loaded.",
-          toastCleared: "Ranking cleared.",
+          toastCleared: "List cleared.",
+          toastWeightsSaved: "Weights saved and averages updated.",
+          weightsHeading: "⚖️ Criteria Weights",
+          weightsDesc: "Adjust relative weight for each category (default 1.0x equal).",
+          resetWeights: "Reset (1.0x)",
+          saveWeights: "Apply Weights",
+          statsHeading: "📊 FSL Cinema Statistics",
+          statByPlatform: "Average by Platform",
+          statByGenre: "Top Genres",
+          statByCategory: "Overall Category Averages",
+          statFormatSplit: "Movies vs. Series (Watched)",
+          noStatsData: "Add watched titles to view statistics.",
           importHeading: "Import JSON",
           importPrompt: "Pick a .json file or paste JSON below:",
           chooseFile: "Choose .json file",
           delHeading: "Delete Entry",
-          delMsg: (t) => `Remove "${t}" from your ranking?`,
+          delMsg: (t) => `Remove "${t}" from your list?`,
           samplesHeading: "Reset Demo",
           samplesMsg: "Replace current entries with sample movies and series?",
           clearHeading: "Clear All",
-          clearMsg: "Delete every entry from your ranking?",
+          clearMsg: "Delete every entry from your list?",
           samples: [
             {
               title: "Dune: Part Two",
+              status: "watched",
               type: "movie",
-              genre: "Sci-Fi",
+              prodYear: 2024,
+              director: "Denis Villeneuve",
+              cast: "Timothée Chalamet, Zendaya, Rebecca Ferguson",
+              genres: ["Sci-Fi", "Adventure", "Drama"],
               duration: "2h 46m",
               platform: "Max",
               watchDate: "2026-11-18",
               scores: { historia: 8.5, escenografia: 9.5, actores: 9.0, extras: 9.0, efectos: 9.5 },
+              naCriteria: [],
               pros: "Monumental scale, striking cinematography, and immersive sound.",
               cons: "Final act moves quickly through a few subplots.",
               review: "Large-scale theatrical spectacle with confident direction."
             },
             {
               title: "Severance",
+              status: "watched",
               type: "series",
-              genre: "Thriller",
+              prodYear: 2022,
+              director: "Ben Stiller, Dan Erickson",
+              cast: "Adam Scott, Britt Lower, John Turturro",
+              genres: ["Thriller", "Sci-Fi", "Mystery"],
               duration: "48m/ep",
               platform: "Apple TV+",
               watchDate: "2026-10-29",
               scores: { historia: 9.5, escenografia: 9.5, actores: 9.0, extras: 8.5, efectos: 8.0 },
+              naCriteria: [],
               pros: "Haunting premise, sharp production design, and steady tension.",
               cons: "Leaves big mysteries unresolved between seasons.",
               review: "Gripping psychological thriller with unmistakable visual style."
-            },
-            {
-              title: "Parasite",
-              type: "movie",
-              genre: "Drama",
-              duration: "2h 12m",
-              platform: "Prime Video",
-              watchDate: "2026-09-14",
-              scores: { historia: 9.5, escenografia: 9.0, actores: 9.5, extras: 8.5, efectos: 8.0 },
-              pros: "Razor-sharp script, smooth tonal shifts, and standout cast.",
-              cons: "Viewers expecting light comedy throughout may be surprised.",
-              review: "Taut, clever storytelling that holds attention from start to finish."
-            },
-            {
-              title: "The Bear",
-              type: "series",
-              genre: "Drama",
-              duration: "8 eps",
-              platform: "Disney+",
-              watchDate: "2026-08-22",
-              scores: { historia: 8.5, escenografia: 8.5, actores: 9.5, extras: 8.5, efectos: 7.5 },
-              pros: "Intense performances and high-energy kitchen sequences.",
-              cons: "Constant pressure can feel heavy during long binges.",
-              review: "Vibrant portrait of craft, pressure, and family dynamics."
             }
           ]
         },
         pt: {
           appTitle: "FSL Cinema",
           byline: "by Fran SaLou",
-          subtitle: "Ranking pessoal de filmes e séries com média por categorias",
+          subtitle: "Ranking pessoal de filmes, séries e watchlist com ficha completa",
+          statsBtn: "Estatísticas",
+          weightsBtn: "Pesos",
           installApp: "Instalar",
           installedToast: "FSL Cinema instalado no dispositivo.",
           installGuideHeading: "Instalar FSL Cinema",
@@ -1870,50 +2103,62 @@
           lightMode: "Claro",
           darkMode: "Escuro",
           newEntry: "Nova entrada",
-          kpiTotal: "Total de títulos",
-          kpiMoviesSeries: "Filmes vs. Séries",
+          kpiTotal: "Assistidos no ranking",
+          kpiWatchlist: "Pendentes (Watchlist)",
           kpiAvg: "Média geral",
           kpiTop: "Maior nota",
           moviesLabel: "filmes",
           seriesLabel: "séries",
-          filterAll: "Todos",
+          filterAll: "Todos (Assistidos)",
           filterMovies: "Filmes",
           filterSeries: "Séries",
-          searchPlaceholder: "Buscar título, gênero, plataforma, resenha, prós ou contras...",
+          filterWatchlist: "📌 Pendentes",
+          searchPlaceholder: "Buscar título, diretor, elenco, gênero, ano, plataforma ou resenha...",
           allGenres: "Todos os gêneros",
+          allPlatforms: "Todas as plataformas",
           sortScoreDesc: "Nota: maior para menor",
           sortScoreAsc: "Nota: menor para maior",
-          sortDateDesc: "Data: mais recentes",
-          sortDateAsc: "Data: mais antigos",
+          sortYearDesc: "Ano prod.: mais novos",
+          sortDateDesc: "Data assistida: recentes",
+          sortDateAsc: "Data assistida: antigos",
           sortTitleAsc: "Título (A–Z)",
           exportJson: "⬇️ Exportar JSON",
           copyJson: "📋 Copiar JSON",
           importJson: "⬆️ Importar JSON",
-          exportPng: "🖼️ Exportar PNG",
+          exportPng: "🖼️ Exportar Top PNG",
           printPdf: "🖨️ Imprimir / PDF",
           loadSamples: "🎬 Carregar exemplos",
           clearAll: "🗑️ Limpar tudo",
           rankingTitle: "Ranking",
+          watchlistTitle: "Lista de Pendentes (Watchlist)",
           footerInfo: "Pronto para GitHub Pages e uso offline com fallback seguro",
           modalAddHeading: "Nova entrada",
           modalEditHeading: "Editar entrada",
           labelTitle: "Título *",
           phTitle: "Ex. Duna: Parte 2, Ruptura...",
+          labelStatus: "Status",
+          statusWatched: "✅ Assistido (Avaliar no Ranking)",
+          statusWatchlist: "📌 Pendente (Watchlist)",
           labelType: "Tipo",
           typeMovie: "Filme",
           typeSeries: "Série",
+          labelProdYear: "Ano prod.",
           labelDuration: "Duração",
-          phDuration: "Ex. 2h 28m, 48m/ep, 8 eps",
-          durationPresets: ["1h 45m", "2h 28m", "2h 46m", "48m/ep", "8 eps", "2 temporadas"],
+          phDuration: "Ex. 2h 28m, 48m/ep",
+          durationPresets: ["1h 45m", "2h 15m", "2h 46m", "48m/ep", "8 eps", "2 temporadas"],
           labelWatchDate: "Data assistida",
+          labelDirector: "Diretor / Criador",
+          phDirector: "Ex. Denis Villeneuve, Christopher Nolan...",
+          labelCast: "Elenco principal",
+          phCast: "Ex. Timothée Chalamet, Zendaya...",
           labelPlatform: "Plataforma",
           phPlatform: "Netflix, Prime Video, Max, Disney+, Apple TV+, Cinema...",
           platformPresets: ["Netflix", "Prime Video", "Max", "Disney+", "Apple TV+", "Cinema"],
-          labelGenre: "Gênero",
-          phGenre: "Ex. Ficção Científica, Thriller, Drama...",
+          labelGenre: "Gêneros (multi-gênero, separados por vírgula ou clique)",
+          phGenre: "Ex. Policial, Drama, Thriller...",
           genrePresets: [
-            "Ação", "Drama", "Ficção Científica", "Thriller", "Comédia",
-            "Terror", "Animação", "Aventura", "Mistério", "Crime"
+            "Ação", "Drama", "Ficção Científica", "Thriller", "Policial",
+            "Comédia", "Terror", "Animação", "Aventura", "Mistério", "Crime"
           ],
           criteriaNames: {
             historia: "História",
@@ -1922,7 +2167,8 @@
             extras: "Extras",
             efectos: "Efeitos"
           },
-          liveAvgLabel: "Média automática (5 categorias)",
+          naLabel: "N/A",
+          liveAvgLabel: "Média automática (categorias ativas)",
           breakdownHeading: "Detalhamento por categorias",
           showDetails: "Ver detalhes",
           hideDetails: "Ocultar detalhes",
@@ -1930,58 +2176,67 @@
           phPros: "Destaques, direção, ritmo, cenas marcantes...",
           labelCons: "Lo malo / Contras",
           phCons: "Pontos fracos, ritmo irregular, o que melhorar...",
-          labelReview: "Reseña / Resenha",
-          phReview: "Sua avaliação geral e recomendação...",
+          labelReview: "Reseña / Notas",
+          phReview: "Sua avaliação geral ou motivo para assistir...",
           cancel: "Cancelar",
           saveEntry: "Salvar entrada",
           confirm: "Confirmar",
           edit: "✏️ Editar",
           delete: "🗑️ Excluir",
+          shareCard: "📲 Ficha PNG",
+          rateNow: "⭐ Avaliar agora",
+          directorTag: "Dir.",
+          castTag: "Elenco",
           emptyHeading: "Nenhuma entrada encontrada",
           emptySub: "Adicione um título, ajuste os filtros ou carregue os exemplos.",
           toastTitleMissing: "Digite um título antes de salvar.",
-          toastSaved: "Entrada salva no ranking.",
+          toastSaved: "Entrada salva.",
           toastDeleted: "Entrada removida.",
           toastJsonCopied: "JSON copiado para a área de transferência.",
           toastJsonExported: "JSON exportado com sucesso.",
-          toastJsonImported: "Ranking importado com sucesso.",
+          toastJsonImported: "Dados importados com sucesso.",
           toastJsonBad: "JSON inválido ou sem lista de entradas.",
-          toastPngExported: "Imagem PNG do ranking baixada.",
+          toastPngExported: "Imagem PNG baixada.",
+          toastCardExported: "Ficha individual PNG baixada.",
           toastSamplesLoaded: "Exemplos carregados.",
-          toastCleared: "Ranking limpo.",
+          toastCleared: "Lista limpa.",
+          toastWeightsSaved: "Pesos aplicados e médias recalculadas.",
+          weightsHeading: "⚖️ Ponderação de critérios",
+          weightsDesc: "Ajuste o peso relativo de cada categoria (padrão 1.0x igual).",
+          resetWeights: "Restaurar (1.0x)",
+          saveWeights: "Aplicar pesos",
+          statsHeading: "📊 Estatísticas FSL Cinema",
+          statByPlatform: "Média por Plataforma",
+          statByGenre: "Gêneros mais assistidos",
+          statByCategory: "Média geral por Categoria",
+          statFormatSplit: "Filmes vs. Séries (Assistidos)",
+          noStatsData: "Adicione títulos assistidos para ver estatísticas.",
           importHeading: "Importar JSON",
           importPrompt: "Escolha um arquivo .json ou cole o JSON abaixo:",
           chooseFile: "Escolher arquivo .json",
           delHeading: "Excluir entrada",
-          delMsg: (t) => `Excluir "${t}" do ranking?`,
+          delMsg: (t) => `Excluir "${t}" da lista?`,
           samplesHeading: "Carregar exemplos",
           samplesMsg: "Substituir a lista atual pelos exemplos iniciais?",
           clearHeading: "Limpar tudo",
-          clearMsg: "Apagar todas as entradas do ranking?",
+          clearMsg: "Apagar todas as entradas da lista?",
           samples: [
             {
               title: "Duna: Parte 2",
+              status: "watched",
               type: "movie",
-              genre: "Ficção Científica",
+              prodYear: 2024,
+              director: "Denis Villeneuve",
+              cast: "Timothée Chalamet, Zendaya, Rebecca Ferguson",
+              genres: ["Ficção Científica", "Aventura", "Drama"],
               duration: "2h 46m",
               platform: "Max",
               watchDate: "2026-11-18",
-              scores: { historia: 8.5, escenografia: 9.5, actores: 9.0, extras: 9.0, efeitos: 9.5 },
+              scores: { historia: 8.5, escenografia: 9.5, actores: 9.0, extras: 9.0, efectos: 9.5 },
+              naCriteria: [],
               pros: "Escala grandiosa, fotografia marcante e som envolvente.",
               cons: "A reta final acelera em alguns arcos secundários.",
               review: "Espetáculo cinematográfico com direção firme e envolvente."
-            },
-            {
-              title: "Ruptura (Severance)",
-              type: "series",
-              genre: "Thriller",
-              duration: "48m/ep",
-              platform: "Apple TV+",
-              watchDate: "2026-10-29",
-              scores: { historia: 9.5, escenografia: 9.5, actores: 9.0, extras: 8.5, efeitos: 8.0 },
-              pros: "Premissa intrigante, direção de arte precisa e tensão constante.",
-              cons: "Deixa grandes mistérios abertos entre temporadas.",
-              review: "Thriller psicológico envolvente e com identidade visual forte."
             }
           ]
         }
@@ -1995,14 +2250,18 @@
         theme: "dark",
         typeFilter: "all",
         genreFilter: "__ALL__",
+        platformFilter: "__ALL__",
         search: "",
         sort: "score_desc",
         entries: [],
+        weights: { historia: 1, escenografia: 1, actores: 1, extras: 1, efectos: 1 },
         collapsed: new Set(),
         deferredInstallPrompt: null
       };
 
       const el = {
+        statsBtn: document.getElementById("statsBtn"),
+        weightsBtn: document.getElementById("weightsBtn"),
         installAppBtn: document.getElementById("installAppBtn"),
         themeToggleBtn: document.getElementById("themeToggleBtn"),
         themeIcon: document.getElementById("themeIcon"),
@@ -2010,14 +2269,15 @@
         newEntryBtn: document.getElementById("newEntryBtn"),
         kpiTotal: document.getElementById("kpiTotal"),
         kpiSplit: document.getElementById("kpiSplit"),
-        kpiMoviesVsSeries: document.getElementById("kpiMoviesVsSeries"),
-        kpiRatioLabel: document.getElementById("kpiRatioLabel"),
+        kpiWatchlistCount: document.getElementById("kpiWatchlistCount"),
+        kpiWatchlistSub: document.getElementById("kpiWatchlistSub"),
         kpiAvg: document.getElementById("kpiAvg"),
         kpiAvgStars: document.getElementById("kpiAvgStars"),
         kpiTopScore: document.getElementById("kpiTopScore"),
         kpiTopTitle: document.getElementById("kpiTopTitle"),
         searchInput: document.getElementById("searchInput"),
         genreFilter: document.getElementById("genreFilter"),
+        platformFilter: document.getElementById("platformFilter"),
         sortSelect: document.getElementById("sortSelect"),
         exportJsonBtn: document.getElementById("exportJsonBtn"),
         copyJsonBtn: document.getElementById("copyJsonBtn"),
@@ -2027,6 +2287,8 @@
         printPdfBtn: document.getElementById("printPdfBtn"),
         loadSamplesBtn: document.getElementById("loadSamplesBtn"),
         clearAllBtn: document.getElementById("clearAllBtn"),
+        rankingEmoji: document.getElementById("rankingEmoji"),
+        rankingHeadingText: document.getElementById("rankingHeadingText"),
         rankingCount: document.getElementById("rankingCount"),
         cardsList: document.getElementById("cardsList"),
         entryModal: document.getElementById("entryModal"),
@@ -2036,21 +2298,37 @@
         entryForm: document.getElementById("entryForm"),
         editIdInput: document.getElementById("editIdInput"),
         titleInput: document.getElementById("titleInput"),
+        statusInput: document.getElementById("statusInput"),
         typeInput: document.getElementById("typeInput"),
+        prodYearInput: document.getElementById("prodYearInput"),
         durationInput: document.getElementById("durationInput"),
         durationChips: document.getElementById("durationChips"),
         watchDateInput: document.getElementById("watchDateInput"),
+        directorInput: document.getElementById("directorInput"),
+        castInput: document.getElementById("castInput"),
         platformInput: document.getElementById("platformInput"),
         platformChips: document.getElementById("platformChips"),
         genreInput: document.getElementById("genreInput"),
         genreSuggestions: document.getElementById("genreSuggestions"),
+        selectedGenresBar: document.getElementById("selectedGenresBar"),
         genreChips: document.getElementById("genreChips"),
+        subratingsEditorBox: document.getElementById("subratingsEditorBox"),
+        prosConsRow: document.getElementById("prosConsRow"),
         criteriaList: document.getElementById("criteriaList"),
         liveAvgValue: document.getElementById("liveAvgValue"),
         liveAvgStars: document.getElementById("liveAvgStars"),
         prosInput: document.getElementById("prosInput"),
         consInput: document.getElementById("consInput"),
         reviewInput: document.getElementById("reviewInput"),
+        weightsModal: document.getElementById("weightsModal"),
+        closeWeightsModal: document.getElementById("closeWeightsModal"),
+        weightsEditorList: document.getElementById("weightsEditorList"),
+        resetWeightsBtn: document.getElementById("resetWeightsBtn"),
+        saveWeightsBtn: document.getElementById("saveWeightsBtn"),
+        statsModal: document.getElementById("statsModal"),
+        closeStatsModal: document.getElementById("closeStatsModal"),
+        statsBody: document.getElementById("statsBody"),
+        okStatsBtn: document.getElementById("okStatsBtn"),
         confirmModal: document.getElementById("confirmModal"),
         confirmModalHeading: document.getElementById("confirmModalHeading"),
         confirmModalBody: document.getElementById("confirmModalBody"),
@@ -2064,7 +2342,7 @@
       let toastTimeout = null;
 
       /* =====================================================================
-         PWA MANIFEST, ICONS & SERVICE WORKER (SINGLE-FILE INSTALLABLE)
+         PWA MANIFEST & ICONS
          ===================================================================== */
       function generateAppIconPng(size) {
         const canvas = document.createElement("canvas");
@@ -2077,14 +2355,12 @@
         const rad = Math.round(size * 0.22);
 
         ctx.fillStyle = "#e11d48";
-        ctx.beginPath();
         ctx.roundRect(pad, pad, size - pad * 2, size - pad * 2, rad);
         ctx.fill();
 
         const innerPad = Math.round(size * 0.13);
         ctx.strokeStyle = "rgba(251, 191, 36, 0.85)";
         ctx.lineWidth = Math.max(2, Math.round(size * 0.03));
-        ctx.beginPath();
         ctx.roundRect(innerPad, innerPad, size - innerPad * 2, size - innerPad * 2, Math.max(8, rad - 4));
         ctx.stroke();
 
@@ -2122,7 +2398,7 @@
         const manifest = {
           name: "FSL Cinema · by Fran SaLou",
           short_name: "FSL Cinema",
-          description: "Ranking personal de películas y series con promedio por categorías",
+          description: "Ranking personal de películas, series y watchlist",
           start_url: "./",
           scope: "./",
           display: "standalone",
@@ -2139,9 +2415,7 @@
           link.rel = "manifest";
           link.href = manifestUrl;
           document.head.appendChild(link);
-        } catch (_err) {
-          // Ignore if blob manifest is blocked
-        }
+        } catch (_err) {}
 
         const isStandalone =
           window.matchMedia("(display-mode: standalone)").matches ||
@@ -2164,41 +2438,6 @@
           if (el.installAppBtn) el.installAppBtn.style.display = "none";
           toast(msg("installedToast"));
         });
-
-        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-          const swCode = `
-            const CACHE = "fsl-cinema-cache-v151";
-            self.addEventListener("install", (e) => {
-              e.waitUntil(
-                caches.open(CACHE).then((cache) => cache.addAll(["./"]).catch(() => {})).then(() => self.skipWaiting())
-              );
-            });
-            self.addEventListener("activate", (e) => {
-              e.waitUntil(
-                caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
-              );
-            });
-            self.addEventListener("fetch", (e) => {
-              if (e.request.method !== "GET") return;
-              e.respondWith(
-                fetch(e.request)
-                  .then((res) => {
-                    const copy = res.clone();
-                    caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
-                    return res;
-                  })
-                  .catch(() => caches.match(e.request).then((cached) => cached || caches.match("./")))
-              );
-            });
-          `;
-          try {
-            const swBlob = new Blob([swCode], { type: "application/javascript" });
-            const swUrl = URL.createObjectURL(swBlob);
-            navigator.serviceWorker.register(swUrl).catch(() => {});
-          } catch (_err) {
-            // Ignore SW registration error
-          }
-        }
       }
 
       async function triggerInstall() {
@@ -2219,7 +2458,7 @@
       }
 
       /* =====================================================================
-         SCORE MATH, FORMATTING & HELPERS
+         SCORE MATH, MULTI-GENRE PARSING & HELPERS
          ===================================================================== */
       function msg(key) {
         const pack = I18N[state.lang] || I18N.es;
@@ -2242,6 +2481,24 @@
         return Math.round(bounded * 2) / 2;
       }
 
+      function parseGenres(raw) {
+        const arr = Array.isArray(raw)
+          ? raw
+          : String(raw || "").split(/[,;/|]+/);
+        const seen = new Set();
+        const result = [];
+        arr.forEach((item) => {
+          const clean = String(item || "").trim().slice(0, 40);
+          if (!clean) return;
+          const key = clean.toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            result.push(clean);
+          }
+        });
+        return result;
+      }
+
       function normalizeScores(rawScores) {
         const src = rawScores && typeof rawScores === "object" ? rawScores : {};
         const base = clampStepHalf(src.score ?? 8.0);
@@ -2252,10 +2509,24 @@
         return result;
       }
 
-      function calcAverage(scores) {
+      function calcAverage(scores, naList) {
         const norm = normalizeScores(scores);
-        const total = CRITERIA.reduce((acc, k) => acc + norm[k], 0);
-        return Math.round((total / CRITERIA.length) * 10) / 10;
+        const naSet = new Set(Array.isArray(naList) ? naList : []);
+        let weightedSum = 0;
+        let totalWeight = 0;
+
+        CRITERIA.forEach((k) => {
+          if (naSet.has(k)) return;
+          const w = Number(state.weights[k]) > 0 ? Number(state.weights[k]) : 1;
+          weightedSum += norm[k] * w;
+          totalWeight += w;
+        });
+
+        if (totalWeight <= 0) {
+          const fallback = CRITERIA.reduce((acc, k) => acc + norm[k], 0);
+          return Math.round((fallback / CRITERIA.length) * 10) / 10;
+        }
+        return Math.round((weightedSum / totalWeight) * 10) / 10;
       }
 
       function fmt1(val) {
@@ -2300,20 +2571,33 @@
         const title = String(raw.title || "").trim();
         if (!title) return null;
         const scores = normalizeScores(raw.scores);
+        const naCriteria = Array.isArray(raw.naCriteria)
+          ? raw.naCriteria.filter((k) => CRITERIA.includes(k))
+          : [];
+        const status = raw.status === "watchlist" ? "watchlist" : "watched";
         const dateStr = typeof raw.watchDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.watchDate)
           ? raw.watchDate
-          : todayIso();
+          : (status === "watched" ? todayIso() : "");
+        const genres = parseGenres(raw.genres && raw.genres.length ? raw.genres : raw.genre);
+        const yearNum = parseInt(raw.prodYear, 10);
+        const prodYear = Number.isFinite(yearNum) && yearNum >= 1888 && yearNum <= 2035 ? yearNum : "";
 
         return {
           id: typeof raw.id === "string" && raw.id.trim() ? raw.id.trim() : newId(),
           title: title.slice(0, 140),
+          status,
           type: raw.type === "series" ? "series" : "movie",
-          genre: String(raw.genre || "").trim().slice(0, 60),
+          prodYear,
+          director: String(raw.director || "").trim().slice(0, 120),
+          cast: String(raw.cast || "").trim().slice(0, 220),
+          genres,
+          genre: genres.join(", "),
           duration: String(raw.duration || "").trim().slice(0, 60),
           platform: String(raw.platform || raw.platformYear || "").trim().slice(0, 80),
           watchDate: dateStr,
           scores,
-          average: calcAverage(scores),
+          naCriteria,
+          average: calcAverage(scores, naCriteria),
           pros: String(raw.pros || raw.good || "").trim().slice(0, 400),
           cons: String(raw.cons || raw.bad || "").trim().slice(0, 400),
           review: String(raw.review || raw.notes || "").trim().slice(0, 800),
@@ -2328,6 +2612,10 @@
 
       function saveEntries() {
         writeStorage(STORAGE.ENTRIES, JSON.stringify(state.entries));
+      }
+
+      function saveWeights() {
+        writeStorage(STORAGE.WEIGHTS, JSON.stringify(state.weights));
       }
 
       /* =====================================================================
@@ -2365,16 +2653,22 @@
       }
 
       /* =====================================================================
-         FIVE SUB-RATINGS EDITOR & LIVE AVERAGE
+         FIVE SUB-RATINGS EDITOR (WITH N/A TOGGLE) & LIVE AVERAGE
          ===================================================================== */
       function buildCriteriaInputs() {
         const names = msg("criteriaNames") || I18N.es.criteriaNames;
         el.criteriaList.innerHTML = CRITERIA.map((key) => {
           const label = names[key] || key;
           return `
-            <div class="criteria-row" data-key="${key}">
+            <div class="criteria-row" id="cRow_${key}" data-key="${key}">
               <div class="criteria-top">
-                <span class="criteria-title">${esc(label)}</span>
+                <div class="criteria-left">
+                  <span class="criteria-title">${esc(label)}</span>
+                  <label class="na-toggle">
+                    <input type="checkbox" id="cNa_${key}" />
+                    <span>${esc(msg("naLabel"))}</span>
+                  </label>
+                </div>
                 <div class="criteria-controls">
                   <span class="criteria-stars" id="cStars_${key}">★★★★☆</span>
                   <input
@@ -2406,6 +2700,16 @@
         CRITERIA.forEach((key) => {
           const range = document.getElementById("cRange_" + key);
           const num = document.getElementById("cNum_" + key);
+          const na = document.getElementById("cNa_" + key);
+          const row = document.getElementById("cRow_" + key);
+
+          na.addEventListener("change", () => {
+            const disabled = na.checked;
+            row.classList.toggle("is-disabled", disabled);
+            range.disabled = disabled;
+            num.disabled = disabled;
+            refreshLiveAverage();
+          });
 
           range.addEventListener("input", () => {
             const val = clampStepHalf(range.value);
@@ -2433,34 +2737,55 @@
         });
       }
 
-      function setFormScores(scores) {
+      function setFormScores(scores, naCriteria) {
         const norm = normalizeScores(scores);
+        const naSet = new Set(Array.isArray(naCriteria) ? naCriteria : []);
         CRITERIA.forEach((key) => {
           const val = norm[key];
-          document.getElementById("cRange_" + key).value = String(val);
-          document.getElementById("cNum_" + key).value = fmt1(val);
+          const isNa = naSet.has(key);
+          const range = document.getElementById("cRange_" + key);
+          const num = document.getElementById("cNum_" + key);
+          const na = document.getElementById("cNa_" + key);
+          const row = document.getElementById("cRow_" + key);
+
+          range.value = String(val);
+          num.value = fmt1(val);
           document.getElementById("cStars_" + key).textContent = starsFrom10(val);
+          na.checked = isNa;
+          row.classList.toggle("is-disabled", isNa);
+          range.disabled = isNa;
+          num.disabled = isNa;
         });
         refreshLiveAverage();
       }
 
-      function getFormScores() {
+      function getFormScoresAndNa() {
         const scores = {};
+        const naCriteria = [];
         CRITERIA.forEach((key) => {
           const num = document.getElementById("cNum_" + key);
+          const na = document.getElementById("cNa_" + key);
           scores[key] = clampStepHalf(num ? num.value : 8.0);
+          if (na && na.checked) naCriteria.push(key);
         });
-        return scores;
+        return { scores, naCriteria };
       }
 
       function refreshLiveAverage() {
-        const avg = calcAverage(getFormScores());
+        const { scores, naCriteria } = getFormScoresAndNa();
+        const avg = calcAverage(scores, naCriteria);
         el.liveAvgValue.textContent = fmt1(avg);
         el.liveAvgStars.textContent = starsFrom10(avg);
       }
 
+      function syncModalStatusVisibility() {
+        const isWatchlist = el.statusInput.value === "watchlist";
+        el.subratingsEditorBox.style.display = isWatchlist ? "none" : "block";
+        el.prosConsRow.style.display = isWatchlist ? "none" : "";
+      }
+
       /* =====================================================================
-         GENRES, PLATFORMS & DURATION QUICK CHIPS
+         MULTI-GENRE CHIPS, PLATFORMS & DURATION QUICK CHIPS
          ===================================================================== */
       function collectGenres() {
         const map = new Map();
@@ -2469,34 +2794,79 @@
           if (s) map.set(s.toLowerCase(), s);
         });
         state.entries.forEach((e) => {
-          const s = String(e.genre || "").trim();
+          parseGenres(e.genres && e.genres.length ? e.genres : e.genre).forEach((g) => {
+            map.set(g.toLowerCase(), g);
+          });
+        });
+        return Array.from(map.values()).sort((a, b) => a.localeCompare(b, state.lang, { sensitivity: "base" }));
+      }
+
+      function collectPlatforms() {
+        const map = new Map();
+        (msg("platformPresets") || []).forEach((p) => {
+          const s = String(p || "").trim();
+          if (s) map.set(s.toLowerCase(), s);
+        });
+        state.entries.forEach((e) => {
+          const s = String(e.platform || "").trim();
           if (s) map.set(s.toLowerCase(), s);
         });
         return Array.from(map.values()).sort((a, b) => a.localeCompare(b, state.lang, { sensitivity: "base" }));
       }
 
-      function renderGenreSelect() {
+      function renderFilterDropdowns() {
         const genres = collectGenres();
-        const prev = state.genreFilter;
+        const prevG = state.genreFilter;
         el.genreFilter.innerHTML = [
           `<option value="__ALL__">${esc(msg("allGenres"))}</option>`,
           ...genres.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`)
         ].join("");
-
-        const match = Array.from(el.genreFilter.options).find(
-          (o) => o.value.toLowerCase() === String(prev).toLowerCase()
+        const matchG = Array.from(el.genreFilter.options).find(
+          (o) => o.value.toLowerCase() === String(prevG).toLowerCase()
         );
-        el.genreFilter.value = match ? match.value : "__ALL__";
+        el.genreFilter.value = matchG ? matchG.value : "__ALL__";
         state.genreFilter = el.genreFilter.value;
 
         el.genreSuggestions.innerHTML = genres.map((g) => `<option value="${esc(g)}"></option>`).join("");
+
+        const platforms = collectPlatforms();
+        const prevP = state.platformFilter;
+        el.platformFilter.innerHTML = [
+          `<option value="__ALL__">${esc(msg("allPlatforms"))}</option>`,
+          ...platforms.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`)
+        ].join("");
+        const matchP = Array.from(el.platformFilter.options).find(
+          (o) => o.value.toLowerCase() === String(prevP).toLowerCase()
+        );
+        el.platformFilter.value = matchP ? matchP.value : "__ALL__";
+        state.platformFilter = el.platformFilter.value;
+      }
+
+      function renderSelectedGenreTags() {
+        const list = parseGenres(el.genreInput.value);
+        el.selectedGenresBar.innerHTML = list.map((g) => `
+          <span class="genre-tag-pill">
+            <span>${esc(g)}</span>
+            <button type="button" data-remove-genre="${esc(g)}" aria-label="Remove ${esc(g)}">✕</button>
+          </span>
+        `).join("");
+
+        el.selectedGenresBar.querySelectorAll("[data-remove-genre]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.getAttribute("data-remove-genre").toLowerCase();
+            const updated = parseGenres(el.genreInput.value).filter((x) => x.toLowerCase() !== target);
+            el.genreInput.value = updated.join(", ");
+            syncChipHighlights();
+          });
+        });
       }
 
       function syncChipHighlights() {
-        const gVal = el.genreInput.value.trim().toLowerCase();
+        const selectedGenresLower = new Set(parseGenres(el.genreInput.value).map((x) => x.toLowerCase()));
         el.genreChips.querySelectorAll(".chip-btn").forEach((c) => {
-          c.classList.toggle("is-active", Boolean(gVal) && c.dataset.v.toLowerCase() === gVal);
+          c.classList.toggle("is-active", selectedGenresLower.has(c.dataset.v.toLowerCase()));
         });
+        renderSelectedGenreTags();
 
         const dVal = el.durationInput.value.trim().toLowerCase();
         el.durationChips.querySelectorAll(".chip-btn").forEach((c) => {
@@ -2509,7 +2879,7 @@
         });
       }
 
-      function bindChipGroup(container, inputEl) {
+      function bindSingleChipGroup(container, inputEl) {
         container.querySelectorAll(".chip-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const v = btn.dataset.v || "";
@@ -2524,17 +2894,28 @@
         el.genreChips.innerHTML = (msg("genrePresets") || [])
           .map((g) => `<button type="button" class="chip-btn" data-v="${esc(g)}">${esc(g)}</button>`)
           .join("");
-        bindChipGroup(el.genreChips, el.genreInput);
+
+        el.genreChips.querySelectorAll(".chip-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const v = btn.dataset.v || "";
+            const current = parseGenres(el.genreInput.value);
+            const existsIdx = current.findIndex((x) => x.toLowerCase() === v.toLowerCase());
+            if (existsIdx >= 0) current.splice(existsIdx, 1);
+            else current.push(v);
+            el.genreInput.value = current.join(", ");
+            syncChipHighlights();
+          });
+        });
 
         el.durationChips.innerHTML = (msg("durationPresets") || [])
           .map((d) => `<button type="button" class="chip-btn" data-v="${esc(d)}">${esc(d)}</button>`)
           .join("");
-        bindChipGroup(el.durationChips, el.durationInput);
+        bindSingleChipGroup(el.durationChips, el.durationInput);
 
         el.platformChips.innerHTML = (msg("platformPresets") || [])
           .map((p) => `<button type="button" class="chip-btn" data-v="${esc(p)}">${esc(p)}</button>`)
           .join("");
-        bindChipGroup(el.platformChips, el.platformInput);
+        bindSingleChipGroup(el.platformChips, el.platformInput);
 
         syncChipHighlights();
       }
@@ -2542,31 +2923,46 @@
       /* =====================================================================
          RANKING ORDERING, KPIs & CARD RENDERING
          ===================================================================== */
-      function getRankedMaster() {
-        return [...state.entries].sort((a, b) => {
-          const avgA = calcAverage(a.scores);
-          const avgB = calcAverage(b.scores);
-          if (avgB !== avgA) return avgB - avgA;
-          if (b.createdAt !== a.createdAt) return b.createdAt - a.createdAt;
-          return a.title.localeCompare(b.title, state.lang, { sensitivity: "base" });
-        });
+      function getWatchedMaster() {
+        return state.entries
+          .filter((e) => e.status !== "watchlist")
+          .sort((a, b) => {
+            const avgA = calcAverage(a.scores, a.naCriteria);
+            const avgB = calcAverage(b.scores, b.naCriteria);
+            if (avgB !== avgA) return avgB - avgA;
+            const storyDiff = (b.scores.historia || 0) - (a.scores.historia || 0);
+            if (storyDiff !== 0) return storyDiff;
+            if (b.createdAt !== a.createdAt) return b.createdAt - a.createdAt;
+            return a.title.localeCompare(b.title, state.lang, { sensitivity: "base" });
+          });
       }
 
       function getFilteredEntries() {
-        const master = getRankedMaster();
+        const isWatchlistView = state.typeFilter === "watchlist";
+        const masterWatched = getWatchedMaster();
         const rankById = new Map();
-        master.forEach((item, idx) => rankById.set(item.id, idx + 1));
+        masterWatched.forEach((item, idx) => rankById.set(item.id, idx + 1));
+
+        const basePool = isWatchlistView
+          ? state.entries.filter((e) => e.status === "watchlist")
+          : masterWatched;
 
         const q = state.search.trim().toLowerCase();
         const g = state.genreFilter;
+        const p = state.platformFilter;
 
-        const list = master.filter((item) => {
-          if (state.typeFilter !== "all" && item.type !== state.typeFilter) return false;
-          if (g !== "__ALL__" && item.genre.toLowerCase() !== g.toLowerCase()) return false;
+        const list = basePool.filter((item) => {
+          if (!isWatchlistView && state.typeFilter !== "all" && item.type !== state.typeFilter) return false;
+          const itemGenres = parseGenres(item.genres && item.genres.length ? item.genres : item.genre);
+          if (g !== "__ALL__" && !itemGenres.some((x) => x.toLowerCase() === g.toLowerCase())) return false;
+          if (p !== "__ALL__" && item.platform.toLowerCase() !== p.toLowerCase()) return false;
           if (!q) return true;
           const blob = [
             item.title,
-            item.genre,
+            item.prodYear,
+            item.director,
+            item.cast,
+            itemGenres.join(" "),
             item.duration,
             item.platform,
             item.watchDate,
@@ -2577,14 +2973,22 @@
           return blob.includes(q);
         }).map((item) => ({
           ...item,
-          rank: rankById.get(item.id) || 1,
-          avg: calcAverage(item.scores)
+          genresList: parseGenres(item.genres && item.genres.length ? item.genres : item.genre),
+          rank: rankById.get(item.id) || 0,
+          avg: calcAverage(item.scores, item.naCriteria)
         }));
+
+        if (isWatchlistView) {
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          return list;
+        }
 
         list.sort((a, b) => {
           switch (state.sort) {
             case "score_asc":
               return a.avg - b.avg || a.rank - b.rank;
+            case "year_desc":
+              return (Number(b.prodYear) || 0) - (Number(a.prodYear) || 0) || (b.avg - a.avg);
             case "date_desc":
               return (b.watchDate || "").localeCompare(a.watchDate || "") || (b.avg - a.avg);
             case "date_asc":
@@ -2601,26 +3005,30 @@
       }
 
       function renderKpis() {
-        const total = state.entries.length;
-        const movies = state.entries.filter((e) => e.type === "movie").length;
-        const series = state.entries.filter((e) => e.type === "series").length;
-        const sumAvg = state.entries.reduce((acc, item) => acc + calcAverage(item.scores), 0);
+        const watched = getWatchedMaster();
+        const watchlist = state.entries.filter((e) => e.status === "watchlist");
+        const total = watched.length;
+        const movies = watched.filter((e) => e.type === "movie").length;
+        const series = watched.filter((e) => e.type === "series").length;
+        const sumAvg = watched.reduce((acc, item) => acc + calcAverage(item.scores, item.naCriteria), 0);
         const overall = total > 0 ? sumAvg / total : 0;
 
         el.kpiTotal.textContent = String(total);
         el.kpiSplit.textContent = `${movies} ${msg("moviesLabel")} · ${series} ${msg("seriesLabel")}`;
-        el.kpiMoviesVsSeries.textContent = `${movies} / ${series}`;
-        el.kpiRatioLabel.textContent = total > 0
-          ? `${Math.round((movies / total) * 100)}% ${msg("moviesLabel")} · ${Math.round((series / total) * 100)}% ${msg("seriesLabel")}`
+
+        const wMovies = watchlist.filter((e) => e.type === "movie").length;
+        const wSeries = watchlist.filter((e) => e.type === "series").length;
+        el.kpiWatchlistCount.textContent = String(watchlist.length);
+        el.kpiWatchlistSub.textContent = watchlist.length > 0
+          ? `${wMovies} ${msg("moviesLabel")} · ${wSeries} ${msg("seriesLabel")}`
           : "—";
 
         el.kpiAvg.textContent = fmt1(overall);
         el.kpiAvgStars.textContent = total > 0 ? starsFrom10(overall) : "☆☆☆☆☆";
 
-        const master = getRankedMaster();
-        if (master.length > 0) {
-          const top = master[0];
-          el.kpiTopScore.textContent = fmt1(calcAverage(top.scores));
+        if (watched.length > 0) {
+          const top = watched[0];
+          el.kpiTopScore.textContent = fmt1(calcAverage(top.scores, top.naCriteria));
           el.kpiTopTitle.textContent = top.title;
         } else {
           el.kpiTopScore.textContent = "0.0";
@@ -2629,8 +3037,15 @@
       }
 
       function renderCards() {
+        const isWatchlistView = state.typeFilter === "watchlist";
+        el.rankingEmoji.textContent = isWatchlistView ? "📌" : "🏆";
+        el.rankingHeadingText.textContent = isWatchlistView ? msg("watchlistTitle") : msg("rankingTitle");
+
         const items = getFilteredEntries();
-        el.rankingCount.textContent = `${items.length} / ${state.entries.length}`;
+        const poolTotal = isWatchlistView
+          ? state.entries.filter((e) => e.status === "watchlist").length
+          : state.entries.filter((e) => e.status !== "watchlist").length;
+        el.rankingCount.textContent = `${items.length} / ${poolTotal}`;
 
         if (items.length === 0) {
           el.cardsList.innerHTML = `
@@ -2646,26 +3061,31 @@
         const cNames = msg("criteriaNames") || I18N.es.criteriaNames;
 
         el.cardsList.innerHTML = items.map((item) => {
-          const rankClass = item.rank === 1 ? "rank-1" : item.rank === 2 ? "rank-2" : item.rank === 3 ? "rank-3" : "";
-          const badgeClass = item.rank === 1 ? "gold" : item.rank === 2 ? "silver" : item.rank === 3 ? "bronze" : "";
-          const podiumIcon = item.rank === 1 ? "🥇 " : item.rank === 2 ? "🥈 " : item.rank === 3 ? "🥉 " : "";
+          const isWatch = item.status === "watchlist";
+          const rankClass = isWatch ? "is-watchlist" : (item.rank === 1 ? "rank-1" : item.rank === 2 ? "rank-2" : item.rank === 3 ? "rank-3" : "");
+          const badgeClass = isWatch ? "watch" : (item.rank === 1 ? "gold" : item.rank === 2 ? "silver" : item.rank === 3 ? "bronze" : "");
+          const podiumIcon = isWatch ? "📌 " : (item.rank === 1 ? "🥇 " : item.rank === 2 ? "🥈 " : item.rank === 3 ? "🥉 " : "");
           const typeText = item.type === "movie" ? msg("typeMovie") : msg("typeSeries");
           const typePill = item.type === "movie" ? "pill-movie" : "pill-series";
           const isHidden = state.collapsed.has(item.id);
+          const naSet = new Set(item.naCriteria || []);
+
+          const genrePills = item.genresList.map((g) => `<span class="pill pill-genre">🎭 ${esc(g)}</span>`).join("");
 
           const subHtml = CRITERIA.map((k) => {
+            const isNa = naSet.has(k);
             const val = clampStepHalf(item.scores[k]);
-            const pct = Math.min(100, Math.max(0, (val / 10) * 100));
+            const pct = isNa ? 0 : Math.min(100, Math.max(0, (val / 10) * 100));
             return `
-              <div class="sub-item">
+              <div class="sub-item ${isNa ? "is-na" : ""}">
                 <div class="sub-top">
                   <span>${esc(cNames[k] || k)}</span>
-                  <span class="sub-val">${fmt1(val)}</span>
+                  <span class="sub-val">${isNa ? esc(msg("naLabel")) : fmt1(val)}</span>
                 </div>
                 <div class="sub-bar-track">
                   <div class="sub-bar-fill" style="width:${pct}%;"></div>
                 </div>
-                <div class="sub-stars">${starsFrom10(val)}</div>
+                <div class="sub-stars">${isNa ? "—" : starsFrom10(val)}</div>
               </div>
             `;
           }).join("");
@@ -2674,47 +3094,64 @@
             <article class="movie-card ${rankClass}" data-id="${esc(item.id)}">
               <div class="card-top">
                 <div class="card-identity">
-                  <div class="podium-badge ${badgeClass}">#${item.rank}</div>
+                  <div class="podium-badge ${badgeClass}">${isWatch ? "⏳" : "#" + item.rank}</div>
                   <div>
-                    <h3 class="card-title">${podiumIcon}${esc(item.title)}</h3>
+                    <h3 class="card-title">
+                      ${podiumIcon}${esc(item.title)}
+                      ${item.prodYear ? `<span class="year-tag">(${esc(item.prodYear)})</span>` : ""}
+                    </h3>
                     <div class="meta-pills">
                       <span class="pill ${typePill}">${esc(typeText)}</span>
-                      ${item.genre ? `<span class="pill pill-genre">🎭 ${esc(item.genre)}</span>` : ""}
+                      ${genrePills}
                       ${item.duration ? `<span class="pill pill-meta">⏱️ ${esc(item.duration)}</span>` : ""}
                       ${item.platform ? `<span class="pill pill-meta">📺 ${esc(item.platform)}</span>` : ""}
                       ${item.watchDate ? `<span class="pill pill-meta">📅 ${esc(item.watchDate)}</span>` : ""}
                     </div>
+                    ${(item.director || item.cast) ? `
+                      <div class="credits-line">
+                        ${item.director ? `<span>🎬 <strong>${esc(msg("directorTag"))}:</strong> ${esc(item.director)}</span>` : ""}
+                        ${item.cast ? `<span>🌟 <strong>${esc(msg("castTag"))}:</strong> ${esc(item.cast)}</span>` : ""}
+                      </div>
+                    ` : ""}
                   </div>
                 </div>
 
-                <div class="score-callout">
-                  <div>
-                    <span class="score-num">${fmt1(item.avg)}</span>
-                    <span class="score-denom">/10</span>
+                ${isWatch ? `
+                  <div class="score-callout">
+                    <span class="pill pill-watch">${esc(msg("statusWatchlist"))}</span>
                   </div>
-                  <div class="stars-row" aria-label="${fmt1(item.avg)} / 10">${starsFrom10(item.avg)}</div>
-                </div>
+                ` : `
+                  <div class="score-callout">
+                    <div>
+                      <span class="score-num">${fmt1(item.avg)}</span>
+                      <span class="score-denom">/10</span>
+                    </div>
+                    <div class="stars-row" aria-label="${fmt1(item.avg)} / 10">${starsFrom10(item.avg)}</div>
+                  </div>
+                `}
               </div>
 
-              <div class="breakdown-box">
-                <div class="breakdown-header">
-                  <span>${esc(msg("breakdownHeading"))}</span>
-                  <button type="button" class="breakdown-toggle" data-toggle="${esc(item.id)}">
-                    ${esc(isHidden ? msg("showDetails") : msg("hideDetails"))}
-                  </button>
+              ${isWatch ? "" : `
+                <div class="breakdown-box">
+                  <div class="breakdown-header">
+                    <span>${esc(msg("breakdownHeading"))}</span>
+                    <button type="button" class="breakdown-toggle" data-toggle="${esc(item.id)}">
+                      ${esc(isHidden ? msg("showDetails") : msg("hideDetails"))}
+                    </button>
+                  </div>
+                  ${isHidden ? "" : `<div class="sub-grid">${subHtml}</div>`}
                 </div>
-                ${isHidden ? "" : `<div class="sub-grid">${subHtml}</div>`}
-              </div>
+              `}
 
               ${(item.pros || item.cons || item.review) ? `
                 <div class="notes-layout">
-                  ${item.pros ? `
+                  ${(!isWatch && item.pros) ? `
                     <div class="note-card pros">
                       <div class="note-label">👍 ${esc(msg("labelPros"))}</div>
                       <p class="note-text">${esc(item.pros)}</p>
                     </div>
                   ` : ""}
-                  ${item.cons ? `
+                  ${(!isWatch && item.cons) ? `
                     <div class="note-card cons">
                       <div class="note-label">👎 ${esc(msg("labelCons"))}</div>
                       <p class="note-text">${esc(item.cons)}</p>
@@ -2730,6 +3167,8 @@
               ` : ""}
 
               <div class="card-actions">
+                ${isWatch ? `<button type="button" class="item-btn promote" data-promote="${esc(item.id)}">${esc(msg("rateNow"))}</button>` : ""}
+                ${!isWatch ? `<button type="button" class="item-btn" data-share="${esc(item.id)}">${esc(msg("shareCard"))}</button>` : ""}
                 <button type="button" class="item-btn" data-edit="${esc(item.id)}">${esc(msg("edit"))}</button>
                 <button type="button" class="item-btn del" data-del="${esc(item.id)}">${esc(msg("delete"))}</button>
               </div>
@@ -2746,8 +3185,16 @@
           });
         });
 
+        el.cardsList.querySelectorAll("[data-promote]").forEach((btn) => {
+          btn.addEventListener("click", () => openEntryModal(btn.getAttribute("data-promote"), true));
+        });
+
+        el.cardsList.querySelectorAll("[data-share]").forEach((btn) => {
+          btn.addEventListener("click", () => exportSingleCardPng(btn.getAttribute("data-share")));
+        });
+
         el.cardsList.querySelectorAll("[data-edit]").forEach((btn) => {
-          btn.addEventListener("click", () => openEntryModal(btn.getAttribute("data-edit")));
+          btn.addEventListener("click", () => openEntryModal(btn.getAttribute("data-edit"), false));
         });
 
         el.cardsList.querySelectorAll("[data-del]").forEach((btn) => {
@@ -2756,27 +3203,31 @@
       }
 
       function renderAll() {
-        renderGenreSelect();
+        renderFilterDropdowns();
         renderKpis();
         renderCards();
       }
 
       /* =====================================================================
-         ENTRY MODAL & CONFIRMATION MODAL
+         ENTRY MODAL, WEIGHTS MODAL & STATS MODAL
          ===================================================================== */
-      function openEntryModal(editId) {
+      function openEntryModal(editId, forceWatched) {
         if (editId) {
           const item = state.entries.find((e) => e.id === editId);
           if (!item) return;
           el.entryModalHeading.textContent = msg("modalEditHeading");
           el.editIdInput.value = item.id;
           el.titleInput.value = item.title;
+          el.statusInput.value = forceWatched ? "watched" : (item.status || "watched");
           el.typeInput.value = item.type;
+          el.prodYearInput.value = item.prodYear || "";
           el.durationInput.value = item.duration;
-          el.watchDateInput.value = item.watchDate || todayIso();
+          el.watchDateInput.value = forceWatched ? todayIso() : (item.watchDate || "");
+          el.directorInput.value = item.director || "";
+          el.castInput.value = item.cast || "";
           el.platformInput.value = item.platform;
-          el.genreInput.value = item.genre;
-          setFormScores(item.scores);
+          el.genreInput.value = parseGenres(item.genres && item.genres.length ? item.genres : item.genre).join(", ");
+          setFormScores(item.scores, item.naCriteria);
           el.prosInput.value = item.pros;
           el.consInput.value = item.cons;
           el.reviewInput.value = item.review;
@@ -2784,16 +3235,21 @@
           el.entryModalHeading.textContent = msg("modalAddHeading");
           el.editIdInput.value = "";
           el.titleInput.value = "";
-          el.typeInput.value = "movie";
+          el.statusInput.value = state.typeFilter === "watchlist" ? "watchlist" : "watched";
+          el.typeInput.value = state.typeFilter === "series" ? "series" : "movie";
+          el.prodYearInput.value = "";
           el.durationInput.value = "";
-          el.watchDateInput.value = todayIso();
+          el.watchDateInput.value = el.statusInput.value === "watched" ? todayIso() : "";
+          el.directorInput.value = "";
+          el.castInput.value = "";
           el.platformInput.value = "";
           el.genreInput.value = "";
-          setFormScores({ historia: 8.0, escenografia: 8.0, actores: 8.0, extras: 8.0, efectos: 8.0 });
+          setFormScores({ historia: 8.0, escenografia: 8.0, actores: 8.0, extras: 8.0, efectos: 8.0 }, []);
           el.prosInput.value = "";
           el.consInput.value = "";
           el.reviewInput.value = "";
         }
+        syncModalStatusVisibility();
         syncChipHighlights();
         el.entryModal.classList.add("is-open");
         setTimeout(() => el.titleInput.focus(), 20);
@@ -2812,42 +3268,43 @@
           return;
         }
 
-        const scores = getFormScores();
-        const avg = calcAverage(scores);
+        const status = el.statusInput.value === "watchlist" ? "watchlist" : "watched";
+        const { scores, naCriteria } = getFormScoresAndNa();
+        const avg = calcAverage(scores, naCriteria);
+        const genres = parseGenres(el.genreInput.value);
+        const yearNum = parseInt(el.prodYearInput.value, 10);
+        const prodYear = Number.isFinite(yearNum) && yearNum >= 1888 && yearNum <= 2035 ? yearNum : "";
         const id = el.editIdInput.value;
+
+        const payload = {
+          title: title.slice(0, 140),
+          status,
+          type: el.typeInput.value === "series" ? "series" : "movie",
+          prodYear,
+          director: el.directorInput.value.trim().slice(0, 120),
+          cast: el.castInput.value.trim().slice(0, 220),
+          duration: el.durationInput.value.trim().slice(0, 60),
+          watchDate: el.watchDateInput.value || (status === "watched" ? todayIso() : ""),
+          platform: el.platformInput.value.trim().slice(0, 80),
+          genres,
+          genre: genres.join(", "),
+          scores,
+          naCriteria,
+          average: avg,
+          pros: el.prosInput.value.trim().slice(0, 400),
+          cons: el.consInput.value.trim().slice(0, 400),
+          review: el.reviewInput.value.trim().slice(0, 800)
+        };
 
         if (id) {
           const idx = state.entries.findIndex((e) => e.id === id);
           if (idx !== -1) {
-            state.entries[idx] = {
-              ...state.entries[idx],
-              title: title.slice(0, 140),
-              type: el.typeInput.value === "series" ? "series" : "movie",
-              duration: el.durationInput.value.trim().slice(0, 60),
-              watchDate: el.watchDateInput.value || todayIso(),
-              platform: el.platformInput.value.trim().slice(0, 80),
-              genre: el.genreInput.value.trim().slice(0, 60),
-              scores,
-              average: avg,
-              pros: el.prosInput.value.trim().slice(0, 400),
-              cons: el.consInput.value.trim().slice(0, 400),
-              review: el.reviewInput.value.trim().slice(0, 800)
-            };
+            state.entries[idx] = { ...state.entries[idx], ...payload };
           }
         } else {
           state.entries.unshift({
             id: newId(),
-            title: title.slice(0, 140),
-            type: el.typeInput.value === "series" ? "series" : "movie",
-            duration: el.durationInput.value.trim().slice(0, 60),
-            watchDate: el.watchDateInput.value || todayIso(),
-            platform: el.platformInput.value.trim().slice(0, 80),
-            genre: el.genreInput.value.trim().slice(0, 60),
-            scores,
-            average: avg,
-            pros: el.prosInput.value.trim().slice(0, 400),
-            cons: el.consInput.value.trim().slice(0, 400),
-            review: el.reviewInput.value.trim().slice(0, 800),
+            ...payload,
             createdAt: Date.now()
           });
         }
@@ -2856,6 +3313,121 @@
         closeEntryModal();
         renderAll();
         toast(msg("toastSaved"));
+      }
+
+      function openWeightsModal() {
+        const names = msg("criteriaNames") || I18N.es.criteriaNames;
+        el.weightsEditorList.innerHTML = CRITERIA.map((k) => {
+          const w = Number(state.weights[k]) || 1.0;
+          return `
+            <div class="criteria-row">
+              <div class="criteria-top">
+                <span class="criteria-title">${esc(names[k] || k)}</span>
+                <span class="sub-val" id="wVal_${k}">${w.toFixed(1)}x</span>
+              </div>
+              <input type="range" min="0.5" max="3.0" step="0.5" value="${w}" class="criteria-range" id="wRange_${k}" />
+            </div>
+          `;
+        }).join("");
+
+        CRITERIA.forEach((k) => {
+          const r = document.getElementById("wRange_" + k);
+          r.addEventListener("input", () => {
+            document.getElementById("wVal_" + k).textContent = Number(r.value).toFixed(1) + "x";
+          });
+        });
+
+        el.weightsModal.classList.add("is-open");
+      }
+
+      function openStatsModal() {
+        const watched = getWatchedMaster();
+        if (watched.length === 0) {
+          el.statsBody.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--text-secondary);">${esc(msg("noStatsData"))}</p>`;
+          el.statsModal.classList.add("is-open");
+          return;
+        }
+
+        const cNames = msg("criteriaNames") || I18N.es.criteriaNames;
+
+        // 1. Platform stats
+        const platMap = new Map();
+        watched.forEach((e) => {
+          const key = e.platform || "Sin plataforma";
+          const cur = platMap.get(key) || { count: 0, sum: 0 };
+          cur.count += 1;
+          cur.sum += calcAverage(e.scores, e.naCriteria);
+          platMap.set(key, cur);
+        });
+        const platRows = Array.from(platMap.entries())
+          .map(([name, d]) => ({ name, count: d.count, avg: d.sum / d.count }))
+          .sort((a, b) => b.avg - a.avg);
+
+        // 2. Genre stats
+        const genMap = new Map();
+        watched.forEach((e) => {
+          parseGenres(e.genres && e.genres.length ? e.genres : e.genre).forEach((g) => {
+            const cur = genMap.get(g) || { count: 0, sum: 0 };
+            cur.count += 1;
+            cur.sum += calcAverage(e.scores, e.naCriteria);
+            genMap.set(g, cur);
+          });
+        });
+        const genRows = Array.from(genMap.entries())
+          .map(([name, d]) => ({ name, count: d.count, avg: d.sum / d.count }))
+          .sort((a, b) => b.count - a.count || b.avg - a.avg)
+          .slice(0, 7);
+
+        // 3. Category averages
+        const catRows = CRITERIA.map((k) => {
+          let sum = 0, cnt = 0;
+          watched.forEach((e) => {
+            if ((e.naCriteria || []).includes(k)) return;
+            sum += clampStepHalf(e.scores[k]);
+            cnt += 1;
+          });
+          return { name: cNames[k] || k, avg: cnt > 0 ? sum / cnt : 0 };
+        });
+
+        // 4. Format split
+        const movies = watched.filter((e) => e.type === "movie");
+        const series = watched.filter((e) => e.type === "series");
+        const mAvg = movies.length ? movies.reduce((s, e) => s + calcAverage(e.scores, e.naCriteria), 0) / movies.length : 0;
+        const sAvg = series.length ? series.reduce((s, e) => s + calcAverage(e.scores, e.naCriteria), 0) / series.length : 0;
+
+        const renderBarList = (rows, showCount) => rows.map((r) => `
+          <div class="stat-bar-row">
+            <div class="stat-bar-meta">
+              <span>${esc(r.name)} ${showCount ? `(${r.count})` : ""}</span>
+              <span class="sub-val">${fmt1(r.avg)}</span>
+            </div>
+            <div class="sub-bar-track"><div class="sub-bar-fill" style="width:${Math.min(100, r.avg * 10)}%;"></div></div>
+          </div>
+        `).join("");
+
+        el.statsBody.innerHTML = `
+          <div class="stats-card">
+            <h3>${esc(msg("statByPlatform"))}</h3>
+            ${renderBarList(platRows, true)}
+          </div>
+          <div class="stats-card">
+            <h3>${esc(msg("statByGenre"))}</h3>
+            ${genRows.length ? renderBarList(genRows, true) : "—"}
+          </div>
+          <div class="stats-card">
+            <h3>${esc(msg("statByCategory"))}</h3>
+            ${renderBarList(catRows, false)}
+          </div>
+          <div class="stats-card">
+            <h3>${esc(msg("statFormatSplit"))}</h3>
+            ${renderBarList([
+              { name: msg("filterMovies"), count: movies.length, avg: mAvg },
+              { name: msg("filterSeries"), count: series.length, avg: sAvg }
+            ], true)}
+          </div>
+        `;
+
+        el.statsModal.classList.add("is-open");
       }
 
       function openConfirm(heading, bodyHtml, callback, okLabel) {
@@ -2890,13 +3462,14 @@
       }
 
       /* =====================================================================
-         JSON EXPORT / COPY / IMPORT & CANVAS PNG EXPORT
+         JSON EXPORT / COPY / IMPORT & CANVAS PNG EXPORTS (TOP + SINGLE CARD)
          ===================================================================== */
       function serializeExport() {
         return JSON.stringify({
           app: "FSL Cinema",
           author: "Fran SaLou",
           version: APP_VERSION,
+          weights: state.weights,
           exportedAt: new Date().toISOString(),
           entries: state.entries
         }, null, 2);
@@ -2907,7 +3480,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "fsl-cinema-v1.5.1.json";
+        a.download = `fsl-cinema-${APP_VERSION}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -2953,6 +3526,13 @@
             toast(msg("toastJsonBad"));
             return false;
           }
+          if (parsed && parsed.weights && typeof parsed.weights === "object") {
+            CRITERIA.forEach((k) => {
+              const w = Number(parsed.weights[k]);
+              if (Number.isFinite(w) && w >= 0.5 && w <= 3) state.weights[k] = w;
+            });
+            saveWeights();
+          }
           const clean = list.map((item, i) => sanitizeEntry(item, i)).filter(Boolean);
           if (clean.length === 0 && list.length > 0) {
             toast(msg("toastJsonBad"));
@@ -2995,12 +3575,226 @@
         }, 10);
       }
 
-      function exportPng() {
-        const ranked = getRankedMaster().slice(0, 6);
+      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+        const words = String(text || "").split(/\s+/);
+        let line = "";
+        let curY = y;
+        let linesDrawn = 0;
+
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + " " + words[i] : words[i];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            ctx.fillText(line, x, curY);
+            line = words[i];
+            curY += lineHeight;
+            linesDrawn++;
+            if (maxLines && linesDrawn >= maxLines) return curY;
+          } else {
+            line = test;
+          }
+        }
+        if (line) {
+          ctx.fillText(line, x, curY);
+          curY += lineHeight;
+        }
+        return curY;
+      }
+
+      function exportSingleCardPng(id) {
+        const watched = getWatchedMaster();
+        const rankIdx = watched.findIndex((e) => e.id === id);
+        if (rankIdx === -1) return;
+        const item = watched[rankIdx];
+        const rank = rankIdx + 1;
+        const avg = calcAverage(item.scores, item.naCriteria);
         const cNames = msg("criteriaNames") || I18N.es.criteriaNames;
-        const width = 1000;
-        const cardH = 112;
-        const height = 185 + Math.max(1, ranked.length) * cardH + 60;
+        const naSet = new Set(item.naCriteria || []);
+
+        const width = 900;
+        const height = 1120;
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        // Background
+        const bg = ctx.createLinearGradient(0, 0, 0, height);
+        bg.addColorStop(0, "#1c0b15");
+        bg.addColorStop(0.5, "#0d0d14");
+        bg.addColorStop(1, "#09090d");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, width, height);
+
+        // Top crimson-gold ribbon
+        const ribbon = ctx.createLinearGradient(0, 0, width, 0);
+        ribbon.addColorStop(0, "#e11d48");
+        ribbon.addColorStop(0.5, "#fbbf24");
+        ribbon.addColorStop(1, "#e11d48");
+        ctx.fillStyle = ribbon;
+        ctx.fillRect(0, 0, width, 10);
+
+        // Header badge
+        ctx.fillStyle = "#e11d48";
+        ctx.roundRect(48, 38, 52, 52, 13);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 30px sans-serif";
+        ctx.fillText("F", 64, 74);
+
+        ctx.fillStyle = "#f8f5ef";
+        ctx.font = "900 26px sans-serif";
+        ctx.fillText("FSL Cinema · by Fran SaLou", 116, 68);
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "700 15px monospace";
+        ctx.fillText(`RANKING #${rank}  •  ${APP_VERSION}`, 116, 90);
+
+        // Score pill right
+        ctx.fillStyle = "rgba(251, 191, 36, 0.14)";
+        ctx.roundRect(width - 210, 38, 162, 74, 16);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.5)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "900 38px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(fmt1(avg), width - 129, 80);
+        ctx.fillStyle = "#c5bdb0";
+        ctx.font = "700 13px monospace";
+        ctx.fillText("/ 10.0", width - 129, 101);
+        ctx.textAlign = "left";
+
+        // Title & Year
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 34px sans-serif";
+        const titleWithYear = item.prodYear ? `${item.title} (${item.prodYear})` : item.title;
+        let yCursor = wrapCanvasText(ctx, titleWithYear, 48, 162, width - 96, 40, 2);
+
+        // Meta & Credits
+        const genresStr = parseGenres(item.genres && item.genres.length ? item.genres : item.genre).join(" · ");
+        const metaLine = [
+          item.type === "movie" ? msg("typeMovie") : msg("typeSeries"),
+          genresStr,
+          item.duration,
+          item.platform
+        ].filter(Boolean).join("   |   ");
+
+        ctx.fillStyle = "#fda4af";
+        ctx.font = "700 16px sans-serif";
+        yCursor = wrapCanvasText(ctx, metaLine, 48, yCursor + 6, width - 96, 24, 2);
+
+        if (item.director) {
+          ctx.fillStyle = "#c5bdb0";
+          ctx.font = "600 15px sans-serif";
+          yCursor = wrapCanvasText(ctx, `🎬 ${msg("directorTag")}: ${item.director}`, 48, yCursor + 6, width - 96, 22, 1);
+        }
+        if (item.cast) {
+          ctx.fillStyle = "#a3988b";
+          ctx.font = "500 14px sans-serif";
+          yCursor = wrapCanvasText(ctx, `🌟 ${msg("castTag")}: ${item.cast}`, 48, yCursor + 4, width - 96, 20, 2);
+        }
+
+        // Breakdown box
+        yCursor += 16;
+        ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
+        ctx.roundRect(48, yCursor, width - 96, 235, 18);
+        ctx.fill();
+
+        let barY = yCursor + 34;
+        CRITERIA.forEach((k) => {
+          const isNa = naSet.has(k);
+          const val = clampStepHalf(item.scores[k]);
+          ctx.fillStyle = isNa ? "#78716c" : "#f8f5ef";
+          ctx.font = "700 16px sans-serif";
+          ctx.fillText(cNames[k] || k, 72, barY);
+
+          // Track
+          const trackX = 235;
+          const trackW = 500;
+          ctx.fillStyle = "rgba(255,255,255,0.12)";
+          ctx.roundRect(trackX, barY - 12, trackW, 12, 6);
+          ctx.fill();
+
+          if (!isNa) {
+            const fillGrad = ctx.createLinearGradient(trackX, 0, trackX + trackW, 0);
+            fillGrad.addColorStop(0, "#e11d48");
+            fillGrad.addColorStop(1, "#fbbf24");
+            ctx.fillStyle = fillGrad;
+            ctx.roundRect(trackX, barY - 12, (val / 10) * trackW, 12, 6);
+            ctx.fill();
+          }
+
+          ctx.fillStyle = isNa ? "#78716c" : "#fbbf24";
+          ctx.font = "800 17px monospace";
+          ctx.textAlign = "right";
+          ctx.fillText(isNa ? msg("naLabel") : fmt1(val), width - 72, barY);
+          ctx.textAlign = "left";
+          barY += 42;
+        });
+
+        yCursor += 258;
+
+        // Pros & Cons
+        if (item.pros) {
+          ctx.fillStyle = "rgba(16, 185, 129, 0.12)";
+          ctx.roundRect(48, yCursor, width - 96, 108, 14);
+          ctx.fill();
+          ctx.fillStyle = "#6ee7b7";
+          ctx.font = "800 14px sans-serif";
+          ctx.fillText(`👍 ${msg("labelPros").toUpperCase()}`, 68, yCursor + 26);
+          ctx.fillStyle = "#ecfdf5";
+          ctx.font = "500 15px sans-serif";
+          wrapCanvasText(ctx, item.pros, 68, yCursor + 50, width - 136, 22, 2);
+          yCursor += 122;
+        }
+
+        if (item.cons) {
+          ctx.fillStyle = "rgba(244, 63, 94, 0.12)";
+          ctx.roundRect(48, yCursor, width - 96, 108, 14);
+          ctx.fill();
+          ctx.fillStyle = "#fda4af";
+          ctx.font = "800 14px sans-serif";
+          ctx.fillText(`👎 ${msg("labelCons").toUpperCase()}`, 68, yCursor + 26);
+          ctx.fillStyle = "#fff1f2";
+          ctx.font = "500 15px sans-serif";
+          wrapCanvasText(ctx, item.cons, 68, yCursor + 50, width - 136, 22, 2);
+          yCursor += 122;
+        }
+
+        if (item.review) {
+          ctx.fillStyle = "rgba(251, 191, 36, 0.09)";
+          ctx.roundRect(48, yCursor, width - 96, 125, 14);
+          ctx.fill();
+          ctx.fillStyle = "#fbbf24";
+          ctx.font = "800 14px sans-serif";
+          ctx.fillText(`📝 ${msg("labelReview").toUpperCase()}`, 68, yCursor + 26);
+          ctx.fillStyle = "#f8f5ef";
+          ctx.font = "500 15px sans-serif";
+          wrapCanvasText(ctx, item.review, 68, yCursor + 50, width - 136, 22, 3);
+        }
+
+        ctx.fillStyle = "#8b8277";
+        ctx.font = "600 14px sans-serif";
+        ctx.fillText("Generado con FSL Cinema · by Fran SaLou", 48, height - 26);
+
+        const slug = item.title.toLowerCase().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "ficha";
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = `fsl-cinema-${slug}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        toast(msg("toastCardExported"));
+      }
+
+      function exportPng() {
+        const ranked = getFilteredEntries().filter((e) => e.status !== "watchlist").slice(0, 10);
+        const cNames = msg("criteriaNames") || I18N.es.criteriaNames;
+        const width = 1040;
+        const cardH = 116;
+        const height = 190 + Math.max(1, ranked.length) * cardH + 60;
 
         const canvas = document.createElement("canvas");
         canvas.width = width;
@@ -3022,7 +3816,6 @@
         ctx.fillRect(0, 0, width, 8);
 
         ctx.fillStyle = "#e11d48";
-        ctx.beginPath();
         ctx.roundRect(42, 32, 56, 56, 14);
         ctx.fill();
         ctx.fillStyle = "#ffffff";
@@ -3035,11 +3828,12 @@
 
         ctx.fillStyle = "#fbbf24";
         ctx.font = "700 15px monospace";
-        ctx.fillText(`${APP_VERSION}  •  ${msg("rankingTitle")}`, 114, 90);
+        ctx.fillText(`${APP_VERSION}  •  TOP ${ranked.length} ${msg("rankingTitle").toUpperCase()}`, 114, 90);
 
-        const total = state.entries.length;
+        const watched = getWatchedMaster();
+        const total = watched.length;
         const avgAll = total > 0
-          ? fmt1(state.entries.reduce((s, e) => s + calcAverage(e.scores), 0) / total)
+          ? fmt1(watched.reduce((s, e) => s + calcAverage(e.scores, e.naCriteria), 0) / total)
           : "0.0";
         ctx.fillStyle = "#c5bdb0";
         ctx.font = "600 16px sans-serif";
@@ -3048,49 +3842,50 @@
         ranked.forEach((item, idx) => {
           const y = 158 + idx * cardH;
           ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
-          ctx.beginPath();
           ctx.roundRect(42, y, width - 84, cardH - 12, 14);
           ctx.fill();
 
-          ctx.fillStyle = idx === 0 ? "#fbbf24" : idx === 1 ? "#e2e8f0" : idx === 2 ? "#f59e0b" : "#c5bdb0";
+          ctx.fillStyle = item.rank === 1 ? "#fbbf24" : item.rank === 2 ? "#e2e8f0" : item.rank === 3 ? "#f59e0b" : "#c5bdb0";
           ctx.font = "900 20px monospace";
-          ctx.fillText(`#${idx + 1}`, 62, y + 36);
+          ctx.fillText(`#${item.rank}`, 62, y + 36);
 
           ctx.fillStyle = "#f8f5ef";
           ctx.font = "800 20px sans-serif";
-          const titleStr = item.title.length > 38 ? item.title.slice(0, 37) + "…" : item.title;
-          ctx.fillText(titleStr, 122, y + 34);
+          const fullT = item.prodYear ? `${item.title} (${item.prodYear})` : item.title;
+          const titleStr = fullT.length > 42 ? fullT.slice(0, 41) + "…" : fullT;
+          ctx.fillText(titleStr, 124, y + 34);
 
+          const gList = parseGenres(item.genres && item.genres.length ? item.genres : item.genre).join(" · ");
           const metaStr = [
             item.type === "movie" ? msg("typeMovie") : msg("typeSeries"),
-            item.genre,
-            item.duration,
+            gList,
+            item.director ? `${msg("directorTag")}: ${item.director}` : "",
             item.platform
           ].filter(Boolean).join("  •  ");
           ctx.fillStyle = "#a3988b";
           ctx.font = "500 13px sans-serif";
-          ctx.fillText(metaStr, 122, y + 56);
+          ctx.fillText(metaStr.slice(0, 92), 124, y + 57);
 
-          const subSummary = CRITERIA.map((k) => `${cNames[k]} ${fmt1(item.scores[k])}`).join(" · ");
+          const naSet = new Set(item.naCriteria || []);
+          const subSummary = CRITERIA.map((k) => `${cNames[k]} ${naSet.has(k) ? msg("naLabel") : fmt1(item.scores[k])}`).join(" · ");
           ctx.fillStyle = "#d6cec2";
           ctx.font = "600 12.5px monospace";
-          ctx.fillText(subSummary, 122, y + 80);
+          ctx.fillText(subSummary, 124, y + 81);
 
           ctx.fillStyle = "#fbbf24";
           ctx.font = "900 26px monospace";
           ctx.textAlign = "right";
-          ctx.fillText(fmt1(calcAverage(item.scores)), width - 64, y + 44);
+          ctx.fillText(fmt1(calcAverage(item.scores, item.naCriteria)), width - 64, y + 44);
           ctx.textAlign = "left";
         });
 
         ctx.fillStyle = "#8b8277";
         ctx.font = "600 13px sans-serif";
-        ctx.fillText("FSL Cinema · by Fran SaLou", 42, height - 22);
+        ctx.fillText(`FSL Cinema · by Fran SaLou (${APP_VERSION})`, 42, height - 22);
 
-        const dataUrl = canvas.toDataURL("image/png");
         const a = document.createElement("a");
-        a.href = dataUrl;
-        a.download = "fsl-cinema-ranking-v1.5.1.png";
+        a.href = canvas.toDataURL("image/png");
+        a.download = `fsl-cinema-ranking-${APP_VERSION}.png`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -3109,6 +3904,40 @@
           });
         });
 
+        el.statsBtn.addEventListener("click", openStatsModal);
+        el.closeStatsModal.addEventListener("click", () => el.statsModal.classList.remove("is-open"));
+        el.okStatsBtn.addEventListener("click", () => el.statsModal.classList.remove("is-open"));
+        el.statsModal.addEventListener("click", (ev) => {
+          if (ev.target === el.statsModal) el.statsModal.classList.remove("is-open");
+        });
+
+        el.weightsBtn.addEventListener("click", openWeightsModal);
+        el.closeWeightsModal.addEventListener("click", () => el.weightsModal.classList.remove("is-open"));
+        el.weightsModal.addEventListener("click", (ev) => {
+          if (ev.target === el.weightsModal) el.weightsModal.classList.remove("is-open");
+        });
+
+        el.resetWeightsBtn.addEventListener("click", () => {
+          CRITERIA.forEach((k) => {
+            state.weights[k] = 1.0;
+            const r = document.getElementById("wRange_" + k);
+            const v = document.getElementById("wVal_" + k);
+            if (r) r.value = "1";
+            if (v) v.textContent = "1.0x";
+          });
+        });
+
+        el.saveWeightsBtn.addEventListener("click", () => {
+          CRITERIA.forEach((k) => {
+            const r = document.getElementById("wRange_" + k);
+            if (r) state.weights[k] = Number(r.value) || 1.0;
+          });
+          saveWeights();
+          el.weightsModal.classList.remove("is-open");
+          renderAll();
+          toast(msg("toastWeightsSaved"));
+        });
+
         el.installAppBtn.addEventListener("click", triggerInstall);
 
         el.themeToggleBtn.addEventListener("click", () => {
@@ -3117,10 +3946,11 @@
           applyTheme();
         });
 
-        el.newEntryBtn.addEventListener("click", () => openEntryModal(null));
+        el.newEntryBtn.addEventListener("click", () => openEntryModal(null, false));
         el.closeEntryModal.addEventListener("click", closeEntryModal);
         el.cancelEntryBtn.addEventListener("click", closeEntryModal);
         el.entryForm.addEventListener("submit", onFormSubmit);
+        el.statusInput.addEventListener("change", syncModalStatusVisibility);
 
         el.entryModal.addEventListener("click", (ev) => {
           if (ev.target === el.entryModal) closeEntryModal();
@@ -3147,6 +3977,11 @@
 
         el.genreFilter.addEventListener("change", (ev) => {
           state.genreFilter = ev.target.value || "__ALL__";
+          renderCards();
+        });
+
+        el.platformFilter.addEventListener("change", (ev) => {
+          state.platformFilter = ev.target.value || "__ALL__";
           renderCards();
         });
 
@@ -3221,19 +4056,33 @@
         document.addEventListener("keydown", (ev) => {
           if (ev.key === "Escape") {
             if (el.confirmModal.classList.contains("is-open")) closeConfirm();
+            else if (el.statsModal.classList.contains("is-open")) el.statsModal.classList.remove("is-open");
+            else if (el.weightsModal.classList.contains("is-open")) el.weightsModal.classList.remove("is-open");
             else if (el.entryModal.classList.contains("is-open")) closeEntryModal();
           }
         });
       }
 
       function init() {
-        const savedLang = readStorage(STORAGE.LANG);
+        const savedLang = readStorage(STORAGE.LANG) || readStorage("fsl_cinema_lang_v150");
         if (savedLang && I18N[savedLang]) state.lang = savedLang;
 
-        const savedTheme = readStorage(STORAGE.THEME);
+        const savedTheme = readStorage(STORAGE.THEME) || readStorage("fsl_cinema_theme_v150");
         if (savedTheme === "dark" || savedTheme === "light") state.theme = savedTheme;
 
-        const rawEntries = readStorage(STORAGE.ENTRIES);
+        const savedWeights = readStorage(STORAGE.WEIGHTS);
+        if (savedWeights) {
+          try {
+            const wObj = JSON.parse(savedWeights);
+            CRITERIA.forEach((k) => {
+              const v = Number(wObj[k]);
+              if (Number.isFinite(v) && v >= 0.5 && v <= 3) state.weights[k] = v;
+            });
+          } catch (_err) {}
+        }
+
+        // Seamless migration from v1.5.1 if v1.6.0 storage is empty
+        const rawEntries = readStorage(STORAGE.ENTRIES) ?? readStorage(STORAGE.LEGACY_V150);
         if (rawEntries !== null) {
           try {
             const parsed = JSON.parse(rawEntries);
@@ -3241,6 +4090,7 @@
               ? parsed
               : (parsed && Array.isArray(parsed.entries) ? parsed.entries : []);
             state.entries = arr.map((item, i) => sanitizeEntry(item, i)).filter(Boolean);
+            saveEntries();
           } catch (_err) {
             state.entries = makeSamples();
             saveEntries();
